@@ -1,0 +1,201 @@
+{
+  "common": {
+    "close": "Close",
+    "back": "Back",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "save": "Save changes",
+    "confirm": "Confirm"
+  },
+  "presence": {
+    "online": "Online",
+    "offline": "Offline",
+    "noGps": "No GPS"
+  },
+  "relative": {
+    "justNow": "just now",
+    "minutesAgo": "{{count}} min ago",
+    "hoursAgo": "{{count}} h ago",
+    "daysAgo": "{{count}} d ago",
+    "unknown": "unknown"
+  },
+  "duration": {
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days": "{{count}} d",
+    "minutesShort": "{{count}} min",
+    "hoursShort": "{{count}} h",
+    "daysShort": "{{count}} d"
+  },
+  "notify": {
+    "sosTitle": "🆘 SOS alert",
+    "sosBody": "{{name}} sent an SOS. {{count}} people were notified. Open the app to see their location."
+  },
+  "auth": {
+    "login": {
+      "tagline": "Always know where your friends are — safe, fun and private.",
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "failed": "Login failed",
+      "forgot": "Forgot password?",
+      "create": "Create account"
+    },
+    "register": {
+      "title": "Create account",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Email",
+      "phoneOptional": "Phone (optional)",
+      "passwordRule": "Password (min 8 characters)",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "submit": "Sign up",
+      "backToLogin": "Back to login",
+      "failed": "Sign up failed"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "body": "Enter your email to receive a reset link.",
+      "emailSent": "If the email exists, reset instructions have been sent.",
+      "submit": "Send link",
+      "back": "Back"
+    }
+  },
+  "home": {
+    "nearbyNow": "Nearby",
+    "friends": "Friends ⌄",
+    "empty": "No friends yet.",
+    "emptyHint": "Tap ＋ to create a QR code and invite a friend."
+  },
+  "personCard": {
+    "paused": "Sharing paused",
+    "updated": "Updated {{when}}"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "active": "Active",
+    "resolved": "Resolved",
+    "markResolved": "Mark as resolved",
+    "empty": "No alerts yet."
+  },
+  "profile": {
+    "title": "Profile",
+    "personalInfo": "Personal info",
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "locationSettings": "Location settings",
+    "allowSharing": "Allow location sharing",
+    "allowHistory": "Keep location history",
+    "precision": "Sharing precision",
+    "precisionExact": "Exact",
+    "precisionApproximate": "Approximate",
+    "whoFollowsMe": "Who's tracking me",
+    "logout": "Log out",
+    "language": "Language",
+    "languageCardTitle": "App language",
+    "system": "System",
+    "vietnamese": "Vietnamese",
+    "english": "English"
+  },
+  "sos": {
+    "title": "Emergency SOS",
+    "trigger": "Send emergency signal",
+    "body": "Your location, time and battery level will be sent to people you've authorized.",
+    "note": "Quick note (optional)",
+    "notePlaceholder": "E.g.: I need help at…",
+    "locating": "Getting current location…",
+    "locationCurrent": "Current location: {{lat}}, {{lng}}",
+    "sent": "SOS sent",
+    "sentBody": "{{count}} people were notified and can see your location.",
+    "userFallback": "User"
+  },
+  "followers": {
+    "title": "Who's tracking me",
+    "permCurrent": "Current location",
+    "permHistory": "History",
+    "permAlerts": "Alerts",
+    "canView": "Can see: {{perms}}",
+    "noPerms": "none",
+    "expiresAt": "Expires: {{when}}",
+    "paused": "Paused",
+    "sharing": "Sharing",
+    "resume": "Resume",
+    "pause": "Pause",
+    "revoke": "Revoke",
+    "revokeTitle": "Revoke access",
+    "revokeBody": "Stop sharing your location with {{name}}?",
+    "empty": "Nobody is tracking you yet."
+  },
+  "person": {
+    "title": "Detail",
+    "notFound": "Person not found or access has been revoked.",
+    "noLocation": "No location yet.",
+    "location": "📍 {{lat}}, {{lng}}",
+    "info": "Info",
+    "updatedAt": "Updated",
+    "battery": "Battery",
+    "precision": "Precision",
+    "exact": "Exact",
+    "approximate": "Approximate",
+    "stopTracking": "Stop tracking",
+    "stopTitle": "Stop tracking",
+    "stopBody": "Stop tracking {{name}}?",
+    "stop": "Stop"
+  },
+  "qr": {
+    "common": {
+      "exact": "Exact",
+      "approximate": "Approximate",
+      "viewCurrent": "See current location",
+      "viewHistory": "See location history",
+      "receiveAlerts": "Receive alerts"
+    },
+    "create": {
+      "title": "Create QR code",
+      "inviteName": "Invite name",
+      "inviteNamePlaceholder": "E.g.: Track my kid on the way to school",
+      "permissions": "Granted permissions",
+      "precision": "Precision",
+      "qrExpires": "QR code expires after",
+      "shareDuration": "Location share duration",
+      "oneTime": "One-time code",
+      "oneTimeDesc": "Disables after someone scans and accepts.",
+      "submit": "Create QR code",
+      "inviteFallback": "You",
+      "inviteSub": "invites you to follow",
+      "defaultTitle": "Tracking invite",
+      "shareHint": "Have a friend scan this code to connect.",
+      "shareLink": "Share link",
+      "makeAnother": "Make another"
+    },
+    "scan": {
+      "title": "Scan QR code",
+      "checkingPermission": "Checking camera permission…",
+      "needCamera": "Camera permission required",
+      "needCameraBody": "Quanh Đây needs the camera to scan a friend's QR code.",
+      "enableCamera": "Enable camera",
+      "hint": "Point at a friend's QR code",
+      "manualPlaceholder": "Or enter the code manually",
+      "confirmCode": "Confirm code"
+    },
+    "confirm": {
+      "title": "Confirm tracking",
+      "loading": "Checking invite…",
+      "invalidTitle": "Can't use this code",
+      "invalidBody": "QR code is invalid or has expired.",
+      "wantsToFollow": "wants to follow your location",
+      "requestedPerms": "Requested permissions",
+      "optionalHint": "You can deselect any permission you don't want to grant.",
+      "shareDuration": "⏱️ Share duration: {{duration}}",
+      "precision": "🎯 Precision: {{value}}",
+      "accept": "Agree to share",
+      "reject": "Decline"
+    }
+  },
+  "notFound": {
+    "title": "Oops!",
+    "body": "This screen doesn't exist.",
+    "home": "Go to home screen!"
+  }
+}

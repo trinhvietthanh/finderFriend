@@ -1,0 +1,201 @@
+{
+  "common": {
+    "close": "Đóng",
+    "back": "Quay lại",
+    "cancel": "Huỷ",
+    "loading": "Đang tải…",
+    "save": "Lưu thay đổi",
+    "confirm": "Xác nhận"
+  },
+  "presence": {
+    "online": "Online",
+    "offline": "Offline",
+    "noGps": "Mất GPS"
+  },
+  "relative": {
+    "justNow": "vừa xong",
+    "minutesAgo": "{{count}} phút trước",
+    "hoursAgo": "{{count}} giờ trước",
+    "daysAgo": "{{count}} ngày trước",
+    "unknown": "chưa rõ"
+  },
+  "duration": {
+    "minutes": "{{count}} phút",
+    "hours": "{{count}} giờ",
+    "days": "{{count}} ngày",
+    "minutesShort": "{{count}} phút",
+    "hoursShort": "{{count}} giờ",
+    "daysShort": "{{count}} ngày"
+  },
+  "notify": {
+    "sosTitle": "🆘 Cảnh báo SOS",
+    "sosBody": "{{name}} đã gửi SOS. {{count}} người được thông báo. Mở app để xem vị trí."
+  },
+  "auth": {
+    "login": {
+      "tagline": "Luôn biết bạn bè đang ở đâu — an toàn, vui và riêng tư.",
+      "title": "Đăng nhập",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "submit": "Đăng nhập",
+      "failed": "Đăng nhập thất bại",
+      "forgot": "Quên mật khẩu?",
+      "create": "Tạo tài khoản"
+    },
+    "register": {
+      "title": "Tạo tài khoản",
+      "fullName": "Họ tên",
+      "fullNamePlaceholder": "Nguyễn Văn A",
+      "email": "Email",
+      "phoneOptional": "Số điện thoại (tuỳ chọn)",
+      "passwordRule": "Mật khẩu (tối thiểu 8 ký tự)",
+      "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự",
+      "submit": "Đăng ký",
+      "backToLogin": "Quay lại đăng nhập",
+      "failed": "Đăng ký thất bại"
+    },
+    "forgot": {
+      "title": "Quên mật khẩu",
+      "body": "Nhập email để nhận liên kết đặt lại mật khẩu.",
+      "emailSent": "Nếu email tồn tại, hướng dẫn đặt lại đã được gửi.",
+      "submit": "Gửi liên kết",
+      "back": "Quay lại"
+    }
+  },
+  "home": {
+    "nearbyNow": "Quanh đây",
+    "friends": "Bạn bè ⌄",
+    "empty": "Chưa có bạn nào.",
+    "emptyHint": "Bấm ＋ để tạo mã QR mời bạn bè kết nối nha."
+  },
+  "personCard": {
+    "paused": "Đang tạm dừng chia sẻ",
+    "updated": "Cập nhật {{when}}"
+  },
+  "alerts": {
+    "title": "Cảnh báo",
+    "active": "Đang xử lý",
+    "resolved": "Đã xử lý",
+    "markResolved": "Đánh dấu đã xử lý",
+    "empty": "Chưa có cảnh báo nào."
+  },
+  "profile": {
+    "title": "Hồ sơ",
+    "personalInfo": "Thông tin cá nhân",
+    "fullName": "Họ tên",
+    "phone": "Số điện thoại",
+    "locationSettings": "Cài đặt vị trí",
+    "allowSharing": "Cho phép chia sẻ vị trí",
+    "allowHistory": "Lưu lịch sử di chuyển",
+    "precision": "Độ chính xác chia sẻ",
+    "precisionExact": "Chính xác",
+    "precisionApproximate": "Gần đúng",
+    "whoFollowsMe": "Ai đang theo dõi tôi",
+    "logout": "Đăng xuất",
+    "language": "Ngôn ngữ",
+    "languageCardTitle": "Ngôn ngữ ứng dụng",
+    "system": "Theo thiết bị",
+    "vietnamese": "Tiếng Việt",
+    "english": "English"
+  },
+  "sos": {
+    "title": "SOS khẩn cấp",
+    "trigger": "Gửi tín hiệu khẩn cấp",
+    "body": "Vị trí, thời gian và mức pin của bạn sẽ được gửi tới những người được cấp quyền.",
+    "note": "Ghi chú nhanh (tuỳ chọn)",
+    "notePlaceholder": "VD: Tôi cần trợ giúp tại…",
+    "locating": "Đang lấy vị trí hiện tại…",
+    "locationCurrent": "Vị trí hiện tại: {{lat}}, {{lng}}",
+    "sent": "Đã gửi SOS",
+    "sentBody": "{{count}} người được thông báo và có thể xem vị trí của bạn.",
+    "userFallback": "Người dùng"
+  },
+  "followers": {
+    "title": "Ai đang theo dõi tôi",
+    "permCurrent": "Vị trí hiện tại",
+    "permHistory": "Lịch sử",
+    "permAlerts": "Cảnh báo",
+    "canView": "Được xem: {{perms}}",
+    "noPerms": "không có",
+    "expiresAt": "Hết hạn: {{when}}",
+    "paused": "Tạm dừng",
+    "sharing": "Đang chia sẻ",
+    "resume": "Tiếp tục",
+    "pause": "Tạm dừng",
+    "revoke": "Thu hồi",
+    "revokeTitle": "Thu hồi quyền",
+    "revokeBody": "Ngừng chia sẻ vị trí với {{name}}?",
+    "empty": "Hiện chưa có ai theo dõi bạn."
+  },
+  "person": {
+    "title": "Chi tiết",
+    "notFound": "Không tìm thấy người này hoặc quyền đã bị thu hồi.",
+    "noLocation": "Chưa có vị trí.",
+    "location": "📍 {{lat}}, {{lng}}",
+    "info": "Thông tin",
+    "updatedAt": "Cập nhật",
+    "battery": "Pin",
+    "precision": "Độ chính xác",
+    "exact": "Chính xác",
+    "approximate": "Gần đúng",
+    "stopTracking": "Dừng theo dõi",
+    "stopTitle": "Dừng theo dõi",
+    "stopBody": "Ngừng theo dõi {{name}}?",
+    "stop": "Dừng"
+  },
+  "qr": {
+    "common": {
+      "exact": "Chính xác",
+      "approximate": "Gần đúng",
+      "viewCurrent": "Xem vị trí hiện tại",
+      "viewHistory": "Xem lịch sử di chuyển",
+      "receiveAlerts": "Nhận cảnh báo"
+    },
+    "create": {
+      "title": "Tạo mã QR",
+      "inviteName": "Tên lời mời",
+      "inviteNamePlaceholder": "VD: Theo dõi con đi học",
+      "permissions": "Quyền cấp",
+      "precision": "Độ chính xác",
+      "qrExpires": "Mã QR hết hạn sau",
+      "shareDuration": "Thời hạn chia sẻ vị trí",
+      "oneTime": "Mã dùng một lần",
+      "oneTimeDesc": "Vô hiệu hoá sau khi có người quét và đồng ý.",
+      "submit": "Tạo mã QR",
+      "inviteFallback": "Bạn",
+      "inviteSub": "mời theo dõi",
+      "defaultTitle": "Lời mời theo dõi",
+      "shareHint": "Cho bạn bè quét mã này để kết nối nha.",
+      "shareLink": "Chia sẻ liên kết",
+      "makeAnother": "Tạo mã khác"
+    },
+    "scan": {
+      "title": "Quét mã QR",
+      "checkingPermission": "Đang kiểm tra quyền camera…",
+      "needCamera": "Cần quyền camera",
+      "needCameraBody": "Quanh Đây cần camera để quét mã QR của bạn bè.",
+      "enableCamera": "Bật camera",
+      "hint": "Đưa máy vào mã QR của bạn bè",
+      "manualPlaceholder": "Hoặc nhập mã thủ công",
+      "confirmCode": "Xác nhận mã"
+    },
+    "confirm": {
+      "title": "Xác nhận theo dõi",
+      "loading": "Đang kiểm tra lời mời…",
+      "invalidTitle": "Không thể dùng mã này",
+      "invalidBody": "Mã QR không hợp lệ hoặc đã hết hạn.",
+      "wantsToFollow": "muốn theo dõi vị trí của bạn",
+      "requestedPerms": "Quyền yêu cầu",
+      "optionalHint": "Bạn có thể bỏ chọn quyền không muốn cấp.",
+      "shareDuration": "⏱️ Thời hạn chia sẻ: {{duration}}",
+      "precision": "🎯 Độ chính xác: {{value}}",
+      "accept": "Đồng ý chia sẻ",
+      "reject": "Từ chối"
+    }
+  },
+  "notFound": {
+    "title": "Oops!",
+    "body": "This screen doesn't exist.",
+    "home": "Go to home screen!"
+  }
+}

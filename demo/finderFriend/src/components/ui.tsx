@@ -1,0 +1,243 @@
+import { LinearGradient } from 'expo-linear-gradient';
+import React from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  TextInputProps,
+  TextProps,
+  View,
+  ViewProps,
+} from 'react-native';
+
+import { colorForId, colors, gradients, radius, shadows, spacing } from '@/src/theme';
+
+export function AppText({ style, ...props }: TextProps) {
+  return <Text style={[styles.text, style]} {...props} />;
+}
+
+/** Rounded display heading (screen/hero/card titles). */
+export function Title({ style, ...props }: TextProps) {
+  return <Text style={[styles.title, style]} {...props} />;
+}
+
+export function Subtitle({ style, ...props }: TextProps) {
+  return <Text style={[styles.subtitle, style]} {...props} />;
+}
+
+export function Muted({ style, ...props }: TextProps) {
+  return <Text style={[styles.muted, style]} {...props} />;
+}
+
+/** Tiny uppercase section label, heavy weight. */
+export function Heavy({ style, ...props }: TextProps) {
+  return <Text style={[styles.heavy, style]} {...props} />;
+}
+
+export function Card({ style, ...props }: ViewProps) {
+  return <View style={[styles.card, style]} {...props} />;
+}
+
+type ButtonVariant = 'primary' | 'success' | 'danger' | 'secondary' | 'ghost';
+
+interface ButtonProps {
+  title: string;
+  onPress?: () => void;
+  variant?: ButtonVariant;
+  loading?: boolean;
+  disabled?: boolean;
+  icon?: string;
+  style?: ViewProps['style'];
+}
+
+const GRADIENT_VARIANTS: Record<string, readonly string[]> = {
+  primary: gradients.brand,
+  success: gradients.success,
+  danger: gradients.danger,
+};
+
+export function Button({
+  title,
+  onPress,
+  variant = 'primary',
+  loading,
+  disabled,
+  icon,
+  style,
+}: ButtonProps) {
+  const isDisabled = disabled || loading;
+  const isGradient = variant === 'primary' || variant === 'success' || variant === 'danger';
+  const fg = isGradient ? '#fff' : colors.primary;
+
+  const glow =
+    variant === 'primary'
+      ? shadows.brandGlow
+      : variant === 'success'
+        ? shadows.successGlow
+        : variant === 'danger'
+          ? shadows.dangerGlow
+          : undefined;
+
+  const label = (
+    <>
+      {loading ? (
+        <ActivityIndicator color={fg} />
+      ) : (
+        <Text style={[styles.buttonText, { color: fg }]}>
+          {icon ? `${icon}  ` : ''}
+          {title}
+        </Text>
+      )}
+    </>
+  );
+
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={isDisabled}
+      style={({ pressed }) => [
+        styles.buttonWrap,
+        glow,
+        { opacity: isDisabled ? 0.5 : pressed ? 0.9 : 1 },
+        style,
+      ]}>
+      {isGradient ? (
+        <LinearGradient
+          colors={GRADIENT_VARIANTS[variant] as [string, string, ...string[]]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.button}>
+          {label}
+        </LinearGradient>
+      ) : (
+        <View
+          style={[
+            styles.button,
+            variant === 'secondary' ? { backgroundColor: colors.infoTint } : styles.ghost,
+          ]}>
+          {label}
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+interface FieldProps extends TextInputProps {
+  label?: string;
+}
+
+export function Field({ label, style, ...props }: FieldProps) {
+  return (
+    <View style={{ gap: spacing.xs }}>
+      {label ? <Heavy>{label}</Heavy> : null}
+      <TextInput placeholderTextColor={colors.textMuted} style={[styles.input, style]} {...props} />
+    </View>
+  );
+}
+
+export function Badge({ text, color }: { text: string; color: string }) {
+  return (
+    <View style={[styles.badge, { backgroundColor: color + '22' }]}>
+      <View style={[styles.dot, { backgroundColor: color }]} />
+      <Text style={[styles.badgeText, { color }]}>{text}</Text>
+    </View>
+  );
+}
+
+export function Row({ style, ...props }: ViewProps) {
+  return <View style={[styles.row, style]} {...props} />;
+}
+
+/** Squircle avatar with the user's initial, coloured deterministically. */
+export function Avatar({
+  name,
+  id,
+  size = 48,
+  color,
+}: {
+  name: string;
+  id?: string;
+  size?: number;
+  color?: string;
+}) {
+  const initial = name.trim().charAt(0).toUpperCase() || '?';
+  const bg = color ?? colorForId(id ?? name);
+  const r = Math.max(14, Math.round(size * 0.34));
+  return (
+    <LinearGradient
+      colors={[bg, lighten(bg)]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={{ width: size, height: size, borderRadius: r, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: '#fff', fontWeight: '900', fontSize: size * 0.4 }}>{initial}</Text>
+    </LinearGradient>
+  );
+}
+
+/** Lighten a hex colour for the avatar gradient end. */
+function lighten(hex: string, amount = 0.22): string {
+  const m = hex.replace('#', '');
+  const num = parseInt(m.length === 3 ? m.split('').map((c) => c + c).join('') : m, 16);
+  let r = (num >> 16) & 0xff;
+  let g = (num >> 8) & 0xff;
+  let b = num & 0xff;
+  r = Math.round(r + (255 - r) * amount);
+  g = Math.round(g + (255 - g) * amount);
+  b = Math.round(b + (255 - b) * amount);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+}
+
+const styles = StyleSheet.create({
+  text: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  title: { color: colors.text, fontSize: 27, fontWeight: '800', letterSpacing: -0.3 },
+  subtitle: { color: colors.text, fontSize: 19, fontWeight: '800', letterSpacing: -0.2 },
+  muted: { color: colors.textSecondary, fontSize: 13, fontWeight: '700' },
+  heavy: {
+    color: colors.textMuted,
+    fontSize: 12,
+    fontWeight: '900',
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
+  },
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: radius.card,
+    padding: spacing.lg,
+    ...shadows.card,
+  },
+  buttonWrap: { borderRadius: radius.button },
+  button: {
+    minHeight: 52,
+    borderRadius: radius.button,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    flexDirection: 'row',
+  },
+  ghost: { backgroundColor: 'transparent', minHeight: 44 },
+  buttonText: { fontSize: 16, fontWeight: '800' },
+  input: {
+    backgroundColor: colors.card,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 14,
+    fontSize: 16,
+    fontWeight: '700',
+    color: colors.text,
+    ...shadows.card,
+  },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: radius.pill,
+    alignSelf: 'flex-start',
+  },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  badgeText: { fontSize: 12, fontWeight: '900' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+});
