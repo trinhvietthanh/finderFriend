@@ -66,7 +66,9 @@
     "nearbyNow": "Nearby",
     "friends": "Friends ⌄",
     "empty": "No friends yet.",
-    "emptyHint": "Tap ＋ to create a QR code and invite a friend."
+    "emptyHint": "Tap ＋ to create a QR code and invite a friend.",
+    "me": "Me",
+    "mapTokenHint": "Map preview. Set EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN to show the real map."
   },
   "personCard": {
     "paused": "Sharing paused",

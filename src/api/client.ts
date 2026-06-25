@@ -1,7 +1,13 @@
 // HTTP client + shared helpers for the API layer.
 //
 // The mock helpers (delay, uid, nowIso, minutesFromNow) are still used by the
-// not-yet-migrated modules (invites, tracking, locations, sos). Keep them.
+// SOS module (no backend yet). Keep them.
+
+import {
+  getRefreshToken,
+  getToken,
+  saveToken,
+} from '@/src/lib/secureStore';
 
 export class ApiError extends Error {
   status: number;
@@ -124,4 +130,40 @@ async function toApiError(res: Response): Promise<ApiError> {
     (detail as any)?.message ??
     (typeof detail === 'string' ? detail : `Lỗi ${res.status}`);
   return new ApiError(String(message), res.status);
+}
+
+/** Exchange the stored refresh token for a fresh access token (persisted). */
+async function tryRefresh(): Promise<string | null> {
+  const refreshToken = await getRefreshToken();
+  if (!refreshToken) return null;
+  try {
+    const res = await apiFetch<{ access_token: string }>('/auth/refresh', {
+      method: 'POST',
+      body: { refresh_token: refreshToken },
+    });
+    await saveToken(res.access_token);
+    return res.access_token;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Authenticated request: injects the current access token and, on a 401,
+ * refreshes once and retries. Use this for every endpoint behind auth.
+ */
+export async function authedFetch<T>(
+  path: string,
+  opts: Omit<ApiFetchOptions, 'token'> = {},
+): Promise<T> {
+  const token = await getToken();
+  try {
+    return await apiFetch<T>(path, { ...opts, token });
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 401) {
+      const fresh = await tryRefresh();
+      if (fresh) return await apiFetch<T>(path, { ...opts, token: fresh });
+    }
+    throw e;
+  }
 }

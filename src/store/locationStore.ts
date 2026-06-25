@@ -33,6 +33,17 @@ export const useLocationStore = create<LocationState>((set, get) => ({
     if (get().watching) return;
     set({ watching: true });
 
+    // Grab an immediate fix so the marker/camera appear without waiting for the
+    // first watch callback.
+    try {
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const coords = { latitude: pos.coords.latitude, longitude: pos.coords.longitude };
+      set({ current: coords });
+      void postCurrentLocation({ ...coords, accuracyMeters: pos.coords.accuracy ?? undefined }).catch(() => {});
+    } catch {
+      // No instant fix available — the watch below will deliver one shortly.
+    }
+
     subscription = await Location.watchPositionAsync(
       { accuracy: Location.Accuracy.Balanced, timeInterval: 15_000, distanceInterval: 25 },
       (pos) => {

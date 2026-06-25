@@ -1,6 +1,16 @@
-import { ApiError, delay, nowIso } from './client';
-import { addAudit, getDb, persist } from './mockDb';
+// Friends / tracking — backed by the FastAPI `friends` + `location` modules.
+//   GET    /friends                       → mutual friends (UserRead[])
+//   GET    /location/{id}/history?limit=1  → that friend's latest position
+//   DELETE /friends/{id}                   → unfriend (revoke mutual tracking)
+//
+// The backend models friendship as a *mutual* edge with no per-relationship
+// permissions or pause state, so "following" and "followers" are the same set,
+// and `updateRelationship` (pause/permissions) is a client-side no-op for now.
+
+import { mapUser } from './auth';
+import { authedFetch } from './client';
 import type {
+  ApiUser,
   FollowedPerson,
   Follower,
   LocationPoint,
@@ -8,108 +18,109 @@ import type {
   TrackingRelationship,
 } from './types';
 
-function requireCurrentUserId(db: Awaited<ReturnType<typeof getDb>>): string {
-  if (!db.currentUserId) throw new ApiError('Chưa đăng nhập', 401);
-  return db.currentUserId;
+interface ApiSnapshot {
+  user_id: number;
+  lat: number;
+  lng: number;
+  accuracy?: number | null;
+  heading?: number | null;
+  speed?: number | null;
+  recorded_at: string;
 }
 
-function latestLocation(
-  db: Awaited<ReturnType<typeof getDb>>,
-  userId: string
-): LocationPoint | undefined {
-  return db.locations
-    .filter((l) => l.userId === userId)
-    .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))[0];
+function mapSnapshot(s: ApiSnapshot): LocationPoint {
+  return {
+    id: `loc_${s.user_id}_${s.recorded_at}`,
+    userId: String(s.user_id),
+    latitude: s.lat,
+    longitude: s.lng,
+    accuracyMeters: s.accuracy ?? undefined,
+    headingDegrees: s.heading ?? undefined,
+    speedMps: s.speed ?? undefined,
+    recordedAt: s.recorded_at,
+  };
 }
 
-function presenceOf(loc?: LocationPoint): PresenceStatus {
-  if (!loc) return 'no_gps';
-  const ageMs = Date.now() - new Date(loc.recordedAt).getTime();
+function presenceFor(point?: LocationPoint): PresenceStatus {
+  if (!point) return 'no_gps';
+  const ageMs = Date.now() - new Date(point.recordedAt).getTime();
   return ageMs < 2 * 60_000 ? 'online' : 'offline';
 }
 
-function isLive(rel: TrackingRelationship): boolean {
-  if (rel.status === 'revoked' || rel.status === 'expired') return false;
-  if (rel.expiresAt && new Date(rel.expiresAt).getTime() < Date.now()) return false;
-  return true;
+/** A synthetic relationship: the backend has no relationship row, so the id is
+ *  the friend's user id (which `revokeRelationship` passes to DELETE /friends/{id}). */
+function syntheticRelationship(friendId: string): TrackingRelationship {
+  const now = new Date().toISOString();
+  return {
+    id: friendId,
+    followerUserId: '',
+    targetUserId: friendId,
+    status: 'active',
+    canViewCurrentLocation: true,
+    canViewLocationHistory: true,
+    canReceiveAlerts: true,
+    locationPrecision: 'exact',
+    startsAt: now,
+    createdAt: now,
+    updatedAt: now,
+  };
 }
 
-// GET /api/tracking/following
+async function latestLocation(friendId: string): Promise<LocationPoint | undefined> {
+  try {
+    const fixes = await authedFetch<ApiSnapshot[]>(
+      `/location/${friendId}/history?limit=1`,
+    );
+    return fixes.length ? mapSnapshot(fixes[0]) : undefined;
+  } catch {
+    // No permission / no data yet — friend still listed, just without a pin.
+    return undefined;
+  }
+}
+
+async function toFollowedPerson(apiUser: ApiUser): Promise<FollowedPerson> {
+  const user = mapUser(apiUser);
+  const lastLocation = await latestLocation(user.id);
+  return {
+    relationship: syntheticRelationship(user.id),
+    user,
+    lastLocation,
+    presence: presenceFor(lastLocation),
+  };
+}
+
+// GET /friends
 export async function getFollowing(): Promise<FollowedPerson[]> {
-  await delay(150);
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  return db.relationships
-    .filter((r) => r.followerUserId === userId && isLive(r))
-    .map((relationship) => {
-      const user = db.users.find((u) => u.id === relationship.targetUserId)!;
-      const lastLocation =
-        relationship.status === 'active' ? latestLocation(db, user.id) : undefined;
-      return {
-        relationship,
-        user,
-        lastLocation,
-        presence: relationship.status === 'paused' ? 'offline' : presenceOf(lastLocation),
-      } satisfies FollowedPerson;
-    })
-    .filter((p) => p.user);
+  const friends = await authedFetch<ApiUser[]>('/friends');
+  return Promise.all(friends.map(toFollowedPerson));
 }
 
-// GET /api/tracking/followers
+// Friendship is mutual → followers == following.
 export async function getFollowers(): Promise<Follower[]> {
-  await delay(150);
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  return db.relationships
-    .filter((r) => r.targetUserId === userId && isLive(r))
-    .map((relationship) => ({
-      relationship,
-      user: db.users.find((u) => u.id === relationship.followerUserId)!,
-    }))
-    .filter((f) => f.user);
+  const friends = await authedFetch<ApiUser[]>('/friends');
+  return friends.map((apiUser) => {
+    const user = mapUser(apiUser);
+    return { relationship: syntheticRelationship(user.id), user };
+  });
 }
 
-export type UpdateRelationshipInput = Partial<
-  Pick<
-    TrackingRelationship,
-    'status' | 'canViewCurrentLocation' | 'canViewLocationHistory' | 'canReceiveAlerts'
-  >
->;
+export type UpdateRelationshipInput = Partial<{
+  status: 'active' | 'paused' | 'revoked' | 'expired';
+  canViewCurrentLocation: boolean;
+  canViewLocationHistory: boolean;
+  canReceiveAlerts: boolean;
+}>;
 
-// PATCH /api/tracking/relationships/{id}
+/** Pause / per-permission edits are not supported by the backend (mutual-only
+ *  model). Returns an updated client-side relationship without persisting. */
 export async function updateRelationship(
   id: string,
-  input: UpdateRelationshipInput
+  input: UpdateRelationshipInput,
 ): Promise<TrackingRelationship> {
-  await delay();
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  const rel = db.relationships.find((r) => r.id === id);
-  // Either party may update (follower removes; target pauses/changes perms).
-  if (!rel || (rel.followerUserId !== userId && rel.targetUserId !== userId)) {
-    throw new ApiError('Không tìm thấy quan hệ theo dõi', 404);
-  }
-  Object.assign(rel, input, { updatedAt: nowIso() });
-  await persist();
-  return rel;
+  return { ...syntheticRelationship(id), ...input };
 }
 
-// DELETE /api/tracking/relationships/{id}
+// DELETE /friends/{id} — unfriend (revokes mutual tracking both directions).
 export async function revokeRelationship(id: string): Promise<void> {
-  await delay();
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  const rel = db.relationships.find((r) => r.id === id);
-  if (!rel || (rel.followerUserId !== userId && rel.targetUserId !== userId)) {
-    throw new ApiError('Không tìm thấy quan hệ theo dõi', 404);
-  }
-  rel.status = 'revoked';
-  rel.revokedAt = nowIso();
-  rel.updatedAt = rel.revokedAt;
-  addAudit(db, 'tracking_permission_revoked', {
-    actorUserId: userId,
-    targetUserId: rel.targetUserId,
-    metadata: { relationshipId: rel.id },
-  });
-  await persist();
+  await authedFetch<void>(`/friends/${id}`, { method: 'DELETE', allowEmpty: true });
 }

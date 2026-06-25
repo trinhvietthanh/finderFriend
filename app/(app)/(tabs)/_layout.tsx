@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { colors } from '@/src/theme';
 
-// No bottom tab bar. The home screen (index) IS the map — it's the landing
-// after login. Cảnh báo / Hồ sơ open as pushed screens with a back button,
+// No bottom tab bar. The home screen (index) is the landing screen after login.
+// Cảnh báo / Hồ sơ open as pushed screens with a back button,
 // reached from the home header (bell + avatar).
 export default function HomeStackLayout() {
   const { t } = useTranslation();

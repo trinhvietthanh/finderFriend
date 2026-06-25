@@ -1,13 +1,13 @@
-import { applyPrecision } from '@/src/lib/geo';
+// Location — backed by the FastAPI `location` module.
+//   GET /location/{id}/history?limit=1 → latest known position (REST)
+//
+// NOTE: the backend ingests live fixes over a WebSocket (`/location/ws`), not
+// REST. `postCurrentLocation` is therefore a best-effort no-op here; this
+// device's own position is still shown locally from the GPS watch in
+// locationStore. Wiring the uplink WebSocket is a follow-up.
 
-import { ApiError, delay, nowIso, uid } from './client';
-import { addAudit, getDb, persist } from './mockDb';
+import { authedFetch } from './client';
 import type { LocationPoint } from './types';
-
-function requireCurrentUserId(db: Awaited<ReturnType<typeof getDb>>): string {
-  if (!db.currentUserId) throw new ApiError('Chưa đăng nhập', 401);
-  return db.currentUserId;
-}
 
 export interface PostLocationInput {
   latitude: number;
@@ -20,62 +20,48 @@ export interface PostLocationInput {
   source?: LocationPoint['source'];
 }
 
-// POST /api/locations/current
+interface ApiSnapshot {
+  user_id: number;
+  lat: number;
+  lng: number;
+  accuracy?: number | null;
+  heading?: number | null;
+  speed?: number | null;
+  recorded_at: string;
+}
+
 export async function postCurrentLocation(input: PostLocationInput): Promise<LocationPoint> {
-  await delay(100);
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  const point: LocationPoint = {
-    id: uid('loc'),
-    userId,
-    recordedAt: nowIso(),
-    source: 'gps',
-    ...input,
+  // No REST ingest endpoint yet — echo back a client-side point.
+  return {
+    id: `local_${Date.now()}`,
+    userId: 'me',
+    latitude: input.latitude,
+    longitude: input.longitude,
+    accuracyMeters: input.accuracyMeters,
+    speedMps: input.speedMps,
+    headingDegrees: input.headingDegrees,
+    altitudeMeters: input.altitudeMeters,
+    batteryLevel: input.batteryLevel,
+    source: input.source ?? 'gps',
+    recordedAt: new Date().toISOString(),
   };
-  db.locations.push(point);
-  await persist();
-  return point;
 }
 
-/** Backend-style permission check before exposing a target's location (spec 8.1). */
-function canViewCurrent(
-  db: Awaited<ReturnType<typeof getDb>>,
-  viewerId: string,
-  targetId: string
-): { allowed: boolean; precision: 'exact' | 'approximate' } {
-  const rel = db.relationships.find(
-    (r) =>
-      r.followerUserId === viewerId &&
-      r.targetUserId === targetId &&
-      r.status === 'active' &&
-      r.canViewCurrentLocation &&
-      (!r.expiresAt || new Date(r.expiresAt).getTime() > Date.now())
-  );
-  if (!rel) return { allowed: false, precision: 'exact' };
-  return { allowed: true, precision: rel.locationPrecision };
-}
-
-// GET /api/locations/users/{userId}/current
+// GET /location/{userId}/history?limit=1
 export async function getUserCurrentLocation(targetId: string): Promise<LocationPoint | null> {
-  await delay(120);
-  const db = await getDb();
-  const viewerId = requireCurrentUserId(db);
-
-  if (viewerId !== targetId) {
-    const { allowed, precision } = canViewCurrent(db, viewerId, targetId);
-    if (!allowed) throw new ApiError('Bạn không có quyền xem vị trí này', 403);
-    const latest = db.locations
-      .filter((l) => l.userId === targetId)
-      .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))[0];
-    if (!latest) return null;
-    addAudit(db, 'location_viewed', { actorUserId: viewerId, targetUserId: targetId });
-    await persist();
-    return applyPrecision(latest, precision);
-  }
-
-  return (
-    db.locations
-      .filter((l) => l.userId === targetId)
-      .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))[0] ?? null
+  const fixes = await authedFetch<ApiSnapshot[]>(
+    `/location/${targetId}/history?limit=1`,
   );
+  if (!fixes.length) return null;
+  const s = fixes[0];
+  return {
+    id: `loc_${s.user_id}_${s.recorded_at}`,
+    userId: String(s.user_id),
+    latitude: s.lat,
+    longitude: s.lng,
+    accuracyMeters: s.accuracy ?? undefined,
+    headingDegrees: s.heading ?? undefined,
+    speedMps: s.speed ?? undefined,
+    recordedAt: s.recorded_at,
+  };
 }

@@ -5,7 +5,7 @@ import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { AppText, Avatar, Badge, Button, Card, Heavy, Muted, Title } from '@/src/components/ui';
 import { useFollowing, useRevokeRelationship, useUserCurrentLocation } from '@/src/hooks';
 import { timeAgo } from '@/src/lib/geo';
-import { colors, presenceColor, presenceEmoji, presenceLabel, radius, shadows, spacing } from '@/src/theme';
+import { colors, presenceColor, presenceEmoji, presenceLabel, spacing } from '@/src/theme';
 
 export default function PersonDetailScreen() {
   const router = useRouter();
@@ -50,15 +50,6 @@ export default function PersonDetailScreen() {
         <Badge text={presenceLabel(person.presence)} color={presenceColor(person.presence)} />
       </View>
 
-      {/* Map placeholder — MapLibre will go here once dev build is ready */}
-      <View style={styles.mapPlaceholder}>
-        <Muted style={{ textAlign: 'center' }}>
-          {coord
-            ? t('person.location', { lat: coord.latitude.toFixed(4), lng: coord.longitude.toFixed(4) })
-            : t('person.noLocation')}
-        </Muted>
-      </View>
-
       <Card style={{ gap: spacing.md }}>
         <Heavy>{t('person.info')}</Heavy>
         <Row label={t('person.updatedAt')} value={`📍 ${timeAgo(coord?.recordedAt)}`} />
@@ -97,14 +88,5 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xl },
   container: { padding: spacing.lg, gap: spacing.lg },
   hero: { alignItems: 'center', gap: spacing.sm },
-  mapPlaceholder: {
-    backgroundColor: '#ECEEFB',
-    borderRadius: radius.sheet,
-    height: 160,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.lg,
-    ...shadows.card,
-  },
   infoRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

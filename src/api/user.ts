@@ -1,57 +1,58 @@
-import { ApiError, delay, nowIso } from './client';
-import { addAudit, getDb, persist } from './mockDb';
-import type { PrivacySettings, User } from './types';
+// Profile — backed by the FastAPI `users` module.
+//   GET   /users/me          → current user
+//   PATCH /users/{id}        → update name/phone
+//
+// Privacy settings have no backend table yet, so they are kept in-memory for
+// the session (toggles work in the UI but do not persist across launches).
 
-function requireCurrentUser(db: Awaited<ReturnType<typeof getDb>>): User {
-  const user = db.users.find((u) => u.id === db.currentUserId);
-  if (!user) throw new ApiError('Chưa đăng nhập', 401);
-  return user;
-}
+import { mapUser } from './auth';
+import { authedFetch } from './client';
+import type { ApiUser, PrivacySettings, User } from './types';
 
-// GET /api/me
+// GET /users/me
 export async function getMe(): Promise<User> {
-  await delay(120);
-  const db = await getDb();
-  return requireCurrentUser(db);
+  const me = await authedFetch<ApiUser>('/users/me');
+  return mapUser(me);
 }
 
 export type UpdateMeInput = Partial<
   Pick<User, 'fullName' | 'phone' | 'avatarUrl' | 'dateOfBirth' | 'gender'>
 >;
 
-// PATCH /api/me
+// PATCH /users/{id}
 export async function updateMe(input: UpdateMeInput): Promise<User> {
-  await delay();
-  const db = await getDb();
-  const user = requireCurrentUser(db);
-  Object.assign(user, input, { updatedAt: nowIso() });
-  addAudit(db, 'profile_updated', { actorUserId: user.id });
-  await persist();
-  return user;
+  const me = await authedFetch<ApiUser>('/users/me');
+  const body: Record<string, unknown> = {};
+  if (input.fullName !== undefined) body.full_name = input.fullName;
+  if (input.phone !== undefined) body.phone = input.phone;
+  const updated = await authedFetch<ApiUser>(`/users/${me.id}`, {
+    method: 'PATCH',
+    body,
+  });
+  return mapUser(updated);
 }
 
-// GET /api/me/privacy-settings
+// ---- Privacy settings (client-side stub; no backend table yet) ----
+
+let privacy: PrivacySettings = {
+  userId: 'me',
+  allowLocationSharing: true,
+  locationPrecision: 'exact',
+  defaultShareDurationMinutes: 1440,
+  allowLocationHistory: true,
+  historyRetentionDays: 7,
+  updateIntervalSeconds: 30,
+};
+
 export async function getPrivacySettings(): Promise<PrivacySettings> {
-  await delay(120);
-  const db = await getDb();
-  const user = requireCurrentUser(db);
-  const settings = db.privacy.find((p) => p.userId === user.id);
-  if (!settings) throw new ApiError('Không tìm thấy cài đặt', 404);
-  return settings;
+  return { ...privacy };
 }
 
 export type UpdatePrivacyInput = Partial<Omit<PrivacySettings, 'userId'>>;
 
-// PATCH /api/me/privacy-settings
 export async function updatePrivacySettings(
-  input: UpdatePrivacyInput
+  input: UpdatePrivacyInput,
 ): Promise<PrivacySettings> {
-  await delay();
-  const db = await getDb();
-  const user = requireCurrentUser(db);
-  const settings = db.privacy.find((p) => p.userId === user.id);
-  if (!settings) throw new ApiError('Không tìm thấy cài đặt', 404);
-  Object.assign(settings, input);
-  await persist();
-  return settings;
+  privacy = { ...privacy, ...input };
+  return { ...privacy };
 }

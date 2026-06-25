@@ -8,18 +8,24 @@ importers:
 
   .:
     dependencies:
-      '@maplibre/maplibre-react-native':
-        specifier: ^11.3.4
-        version: 11.3.4(@types/geojson@7946.0.16)(@types/react@19.2.17)(expo@56.0.12)(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
       '@react-native-async-storage/async-storage':
         specifier: 2.2.0
         version: 2.2.0(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))
       '@react-navigation/native':
         specifier: ^7.3.3
         version: 7.3.3(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+      '@rnmapbox/maps':
+        specifier: ^10.3.1
+        version: 10.3.1(expo@56.0.12)(react-dom@19.2.3(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
+      '@tamagui/button':
+        specifier: ^2.3.3
+        version: 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/config':
         specifier: ^2.3.0
         version: 2.3.0(react-dom@19.2.3(react@19.2.3))(react-native-reanimated@4.3.1(react-native-worklets@0.8.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))(react@19.2.3)
+      '@tamagui/lucide-icons-2':
+        specifier: ^2.3.3
+        version: 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/menu':
         specifier: ^2.3.0
         version: 2.3.0(react-dom@19.2.3(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
@@ -763,33 +769,6 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@mapbox/jsonlint-lines-primitives@2.0.2':
-    resolution: {integrity: sha512-rY0o9A5ECsTQRVhv7tL/OyDpGAoUB4tTvLiW1DSzQGq4bvTPhNw1VpSNjDJc5GFZ2XuyOtSWSVN05qOtcD71qQ==}
-    engines: {node: '>= 0.6'}
-
-  '@mapbox/unitbezier@0.0.1':
-    resolution: {integrity: sha512-nMkuDXFv60aBr9soUG5q+GvZYL+2KZHVvsqFCzqnkGEf46U2fvmytHaEVc1/YZbiLn8X+eR3QzX1+dwDO1lxlw==}
-
-  '@maplibre/maplibre-gl-style-spec@24.8.5':
-    resolution: {integrity: sha512-EzEJmMt6thioRH7GI9LWS7ahXTcAhAPGWCe6oTP2Ps4YnsXOOAfeqx854lZaiDnwURfHmcCKV1mr6oo0i23x6w==}
-    hasBin: true
-
-  '@maplibre/maplibre-react-native@11.3.4':
-    resolution: {integrity: sha512-SgGFf+CWWNeTRBnBKcOKF6c7CiRhm+YgPNktg7HAzRsWoKeGMZy6u52STaTh4iP/2pwJygJPyiJJMkwzwW2Svg==}
-    peerDependencies:
-      '@types/geojson': ^7946.0.0
-      '@types/react': '>=19.1.0'
-      expo: '>=54.0.0'
-      react: '>=19.1.0'
-      react-native: '>=0.80.0'
-    peerDependenciesMeta:
-      '@types/geojson':
-        optional: true
-      '@types/react':
-        optional: true
-      expo:
-        optional: true
-
   '@radix-ui/primitive@1.1.4':
     resolution: {integrity: sha512-7AdCK9PQyiljKoBDbN8OuctCbd/esdwZPQ8RtOE3SsyQtUpiPb+ND75q0jEhC1m1ecBI0MFNeLJvwIh9iKHRcQ==}
 
@@ -1116,6 +1095,22 @@ packages:
   '@react-navigation/routers@7.6.0':
     resolution: {integrity: sha512-lblhDXfS75jLc7G2K7BZGM+7cjqQXk13X/MA4fq/12r62zM+fBhhreLzYflSitrDDXFRJpSvJXy0ziiGU04Xow==}
 
+  '@rnmapbox/maps@10.3.1':
+    resolution: {integrity: sha512-Vu6Q4eLIsLN4U9xc0omPqtdFV+1Pqc40hgkdG9YCdqZx5LnMjyjmy1syjFlzwTugeO7K39hKESXP8Mg0pPY2BA==}
+    peerDependencies:
+      expo: '>=47.0.0'
+      mapbox-gl: ^2.9.0
+      react: '>=17.0.0'
+      react-dom: '>= 17.0.0'
+      react-native: '>=0.79'
+    peerDependenciesMeta:
+      expo:
+        optional: true
+      mapbox-gl:
+        optional: true
+      react-dom:
+        optional: true
+
   '@sinclair/typebox@0.27.10':
     resolution: {integrity: sha512-MTBk/3jGLNB2tVxv6uLlFh1iu64iYOQ2PbdOSK3NW8JZsmlaOh2q6sdtKowBhfw8QFLmYNzTW4/oK4uATIi6ZA==}
 
@@ -1147,8 +1142,17 @@ packages:
   '@tamagui/animation-helpers@2.3.0':
     resolution: {integrity: sha512-agk+0L+J2BRPPL5GyWji5fKVkKX0lrhTJ66t/l/z7edSpoCwomzfoa1kJk8MV2DK9SIxFL3anVgHULIs+aJaEg==}
 
+  '@tamagui/animation-helpers@2.3.3':
+    resolution: {integrity: sha512-EVt22cFgs5KcLEgJjzfHXvXrISEHaR8fheBW9kHI7qP1IpyUtswU0V5lSQXdyGExJ/gMyuIUxhkozcTw0rF2rA==}
+
   '@tamagui/animations-css@2.3.0':
     resolution: {integrity: sha512-2gHpy2hQn3pZ4RnDXmY2NeN+GXNKA3IxMigOJpIxdvKvDGR9w+V5PCUFnh68Ej9JrEm7Zs/1pXWjqv4Wo//UBw==}
+    peerDependencies:
+      react: '>=19'
+      react-dom: '*'
+
+  '@tamagui/animations-css@2.3.3':
+    resolution: {integrity: sha512-qY7plJXfeOltPCwrCnzBQDt1tDPS2MVF44Y3nVes++ZatLDJjg75N2FHXZZNn4M7K6mkGyU53h7VXpLu4g2COA==}
     peerDependencies:
       react: '>=19'
       react-dom: '*'
@@ -1160,6 +1164,11 @@ packages:
 
   '@tamagui/animations-react-native@2.3.0':
     resolution: {integrity: sha512-MH0odjtDMdbspKQ7BYiJmHdXcCcHmJm3KD0Dm2iECGuoQf2nXGuLHzXKVyTBP51zVZ0iXxAnMQTHk3KaIlQ50A==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/animations-react-native@2.3.3':
+    resolution: {integrity: sha512-VE/hSTADY5G+W/DRKlHI/fb6XBnspr4ktLIMy3luCTlAbiy+gncldnhFEu6UlfZE8kc7dk/AmOga+4CsEVrF2g==}
     peerDependencies:
       react: '>=19'
 
@@ -1176,6 +1185,11 @@ packages:
 
   '@tamagui/button@2.3.0':
     resolution: {integrity: sha512-n9eU1CwnjSQu/hW1UOFQr08Bvw9n0Zv54WmfQHWBFCcfsZ6H95n+4XQmPCeD4+FTSKmfU+d5UOStLZ7wqbsiUA==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/button@2.3.3':
+    resolution: {integrity: sha512-Zg3bP6Rccuvf5gp9vilUWeOYCieEtdTVSBTu6S20DAQqjkCLONJgL3s2TqkitHcuxL+eL1DhPgIaUHra4tNolw==}
     peerDependencies:
       react: '>=19'
 
@@ -1212,8 +1226,16 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/compose-refs@2.3.3':
+    resolution: {integrity: sha512-PXBZt/SXIa3uSdcQz//75GMA9FXs7NQfg9nGZFvQTlIcB9LkTvTRtfwmWcKBqWfRd3geJg9rXOT/5Rczvalh7w==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/config-default@2.3.0':
     resolution: {integrity: sha512-QBC1lZNzMCNB+r2Y9RiarQOCWT4vCI4JACdKlj+lB7OKXnYSzicbBdRQ5l4WRq75jyXSzFmnwEyrMSw4IbV91Q==}
+
+  '@tamagui/config-default@2.3.3':
+    resolution: {integrity: sha512-x9JA0I9/3gBz+f97Ms+vr/Oz96W9Il6WEzhWc/2QHfUNwaffZodiJpU43cEF2SSY9/KtowpHP4M3WZ0ayMGgsQ==}
 
   '@tamagui/config@2.3.0':
     resolution: {integrity: sha512-lIJTpwJSwnOaAjt2c4ZjZRWgjjzuST74RIBfxed2e9O43eFEaEjpEhgyJoCR6q03IPZeQocZZzojCeO8gS7VKA==}
@@ -1228,6 +1250,11 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/constants@2.3.3':
+    resolution: {integrity: sha512-ipVMbOMEqToHvz3eGtIvTvPFTBV3AA6oa0qxrYFrFEWOykRJ2y9+TE/ntUgOx067bSUl+lbUqE43uXB7UjP96A==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/context-menu@2.3.0':
     resolution: {integrity: sha512-MIaNYUQUWDpLeVE+EX7BEsRXCo+lBzbRa9uLwzR+8bgAQx9uHSXyGsdMBiveQKsAEASvlJeFPmsIZqYETA6E3w==}
     peerDependencies:
@@ -1235,6 +1262,11 @@ packages:
 
   '@tamagui/core@2.3.0':
     resolution: {integrity: sha512-mt9HL1p3prCRPdYdrmfHn1g/+6LhrJFljZPDHZ+o+RFf0EHR3SWhnJ2SZsqUZWX/AnLm0uGTZTo+9WOgLO4ysA==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/core@2.3.3':
+    resolution: {integrity: sha512-y4PRy4+dnNTOlehkIrRQbuhpCIwBtOcdQNgtthBF5z24+7hSLEp2Z06IDadToI4IFy2JhQ9FOE6AoBZSw0UK/A==}
     peerDependencies:
       react: '>=19'
 
@@ -1253,6 +1285,9 @@ packages:
 
   '@tamagui/cubic-bezier-animator@2.3.0':
     resolution: {integrity: sha512-9zcph4L5uca0Ska9Q9rYApbxHrkc4GKCrUWUpGbxOtg+9Ft747SVwfg6LYLYRvvnzgnaoL6YwpbRH2c6Qi0biQ==}
+
+  '@tamagui/cubic-bezier-animator@2.3.3':
+    resolution: {integrity: sha512-BvPOqXXewo6gz0iNaOBb8W/e9nomMgyQ9K+rSeTs0lys3q3Xm5shKboP1YbjpgshlU/fduwfhuBF+7uf4/hSvw==}
 
   '@tamagui/dialog@2.3.0':
     resolution: {integrity: sha512-W3Ebfee3jdotYT/gGY55ZWc7h10KUK8qu1Q+1/C6OPEzPAhv5heTXdxMaE553Z9EHjIvheLmnDgbxFE9l/v2EQ==}
@@ -1309,6 +1344,11 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/font-size@2.3.3':
+    resolution: {integrity: sha512-URSlkngZ2YRKAwllDfLoAzB72WuOhjjCiPuDX+ClO+jpQHgMsEAcpTMTKWr1f/3v1tt0bETM+8UsDe0UCYQukg==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/form@2.3.0':
     resolution: {integrity: sha512-j8LvzZpnCQHKufakS9LheaEdtZ2naA0ewnrWN1B5vXs2DlCJ5Yo0w/yl8aNv09LOnQNzpt0FGkGT2JS55QXkBA==}
     peerDependencies:
@@ -1319,8 +1359,18 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/get-button-sized@2.3.3':
+    resolution: {integrity: sha512-gJXdUAEkCJ6nnY3iVkQDEo9A/Hsg2oJQ7QP/4wleuEMg/8S7VmZ4mIls1nLdF9C1u1pLwK2dSqTYUfE6eyIJCg==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/get-font-sized@2.3.0':
     resolution: {integrity: sha512-dB9wnYUuyqrduccXOYKO1Mlk53l6EPR9Xu++VF3gz1NHoXimzfH7b5EqrYG2oc/uzP2/whqP3wr8g0RDVYHqtw==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/get-font-sized@2.3.3':
+    resolution: {integrity: sha512-18pQDAu+zPBvKGyBSn1+wDmPdR2htlu7zBO4Qv4FAO53w/3kxAkznQ9k68yW1tYh98G5S3Fw0DQUUQ/hbqKydw==}
     peerDependencies:
       react: '>=19'
 
@@ -1329,8 +1379,18 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/get-token@2.3.3':
+    resolution: {integrity: sha512-jIEYrc3haLygYcM+QgIX7/t6ZC2pJvjHkdrGk6CIof18atkwz8p/XdKv2S1qcimQcSkX5BDA0bLCH+0ihCeECQ==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/group@2.3.0':
     resolution: {integrity: sha512-8R+j1vHEpQlW6JIhiQOwCvjxVwdekxojOXUOKb4HixPqdS9DfCMQm4QDtsBds3Jkqp6Zxj4IKxdZjqs0Xl4ebg==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/helpers-icon@2.3.3':
+    resolution: {integrity: sha512-o2yOfIXkQJH1CtkayCbH5iUEux6fEHp4ShM0oI4/uG/MwNZm9mVHXBWSw7WGIhcEBiv8t5/HrpuAFnFCFqxuQw==}
     peerDependencies:
       react: '>=19'
 
@@ -1339,8 +1399,18 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/helpers-tamagui@2.3.3':
+    resolution: {integrity: sha512-IM6AmuHWug1e/wyGuX/6LcId+RVLENHwYjwAxVY95Dc6Gl/tEgf+Fn4DIkYAXmxT6Vx29Hq0Vm842exirMzqDQ==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/helpers@2.3.0':
     resolution: {integrity: sha512-wj0D5UaHZZZxLfDLIlcQ1LYzuMRJ8n2PjWTUxOEVJAT16TVS+22GjTVbiiew+Zibi9GgGOvpuQwGmL9/NmMHHw==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/helpers@2.3.3':
+    resolution: {integrity: sha512-CUR2f/D4ZrhwTxzrYb6U2WhhVkZqvJMd/Byq+TIp4bRJnPHjbfzXb4fnKNkWfQtMD5ZHl5Nvt8DPMj1jJ3Om3g==}
     peerDependencies:
       react: '>=19'
 
@@ -1359,6 +1429,11 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/is-equal-shallow@2.3.3':
+    resolution: {integrity: sha512-UauGJfG41pdBpPPC4NJqWExFaGk90Tc82KzLl2meigjCFHiTmpL4Rqm/XLFJUuZx4KVlRnLvdTzK/aWyHzHVig==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/label@2.3.0':
     resolution: {integrity: sha512-Hkw3Y7BhQ1SFIdfoHUm6Vx0wNdTXvQW7M9PJW0/T5svjZKVB2bGHPSUgBfShw7+ijFBpe0z/J9qAzFK2lx5dkA==}
     peerDependencies:
@@ -1374,6 +1449,11 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/lucide-icons-2@2.3.3':
+    resolution: {integrity: sha512-v82W8eig9Ku8TmZmaSEoeURtaZi5reXCi24cgTIjtf48P2iJBnmJ+GOsdGfseOXaz6VRujFIn46DZa2jPZAPsQ==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/menu@2.3.0':
     resolution: {integrity: sha512-6SZdgHU3PT70SLmwTZMwOCEsu14CGnX4Xt5bzgXYUgQW44foN0R3bj3p6vNuE2bYMBnj/DeYoHvqiMAc6g3pLA==}
     peerDependencies:
@@ -1384,8 +1464,16 @@ packages:
     peerDependencies:
       react: '*'
 
+  '@tamagui/native@2.3.3':
+    resolution: {integrity: sha512-DSSg77OaxDDnB5NxqdxPQdDOFcmURqPPftSpJhCB5VBlC8v6rIvjnVucvyuHw+Hwib8RKkwU4x2PGaUOmqLU8w==}
+    peerDependencies:
+      react: '*'
+
   '@tamagui/normalize-css-color@2.3.0':
     resolution: {integrity: sha512-xsOkj8l6vQqLIdc3zLiKf7CJ0d+lwTVdLIqANTs11pOkqXfOYslnBHeAeJC7nRmPr9BAjt8JUpajxQlrH0eTSg==}
+
+  '@tamagui/normalize-css-color@2.3.3':
+    resolution: {integrity: sha512-7N0uAZCy5UVgWWSRMvEkTVf4HVbUOHAVBaTs8MAh9zOkRIVJnzUu+OLAM4Ax3kuOSipevcjVDpqADhYeZ6uZuA==}
 
   '@tamagui/polyfill-dev@2.3.0':
     resolution: {integrity: sha512-6Q5QrfrQHytGCHchQwwoNCd6OEjG1rm8My6uAAjFCfcd6iszXqplfVptLZJ1tfKHCTSjrdtZtjirXfpjVxxjqQ==}
@@ -1424,8 +1512,16 @@ packages:
   '@tamagui/react-native-media-driver@2.3.0':
     resolution: {integrity: sha512-TYr8sz8EpBQyiRyf+vvfRyjN4/GK5eF1znExUhkQ2MFBmdtznwqAIhfZk5hBpJzn5IHRRgrBc0VNmrXVXZ6SzA==}
 
+  '@tamagui/react-native-media-driver@2.3.3':
+    resolution: {integrity: sha512-Ync6TuNO8brEEwz28F9hQEkE3WQxIpAG3SywyR94Qzf3hBd30RjSZ/Nz4bwtyjlFqfJpvfZcrGOx3HglfDJ2DQ==}
+
   '@tamagui/react-native-use-pressable@2.3.0':
     resolution: {integrity: sha512-ddMySuF/7VJWkLMFBkrPgFVSCERUzF2KZlhrPqxPXhCgkX1eBPV02HI2iKYqtbufsIIftoZ3rPPTHZzDhTF/3Q==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/react-native-use-pressable@2.3.3':
+    resolution: {integrity: sha512-V9Qy4xtOhtLAx06m+nKTYW96yOT98QX5NHEd15jOP/HkrWhVjOXvpHt8wmrz2kvkdvDf9YGawkeFlouqZt9t/A==}
     peerDependencies:
       react: '>=19'
 
@@ -1468,11 +1564,22 @@ packages:
   '@tamagui/shorthands@2.3.0':
     resolution: {integrity: sha512-KuBwktkeBN7IyTBYDP5yILYjKfAs1b3IOCXQitllgEu4Zv6XaHWnOnOqsYxWr+N36N1iexRKC9W4UUAB/nZgVg==}
 
+  '@tamagui/shorthands@2.3.3':
+    resolution: {integrity: sha512-75+faHO9wh8zyvbf7LPMHNf2ci/a3BPlZGbzj/xb6tdZ7l8wjokDXg4NVbx0HEdCddHaQYuxjOI6kpK+hk3piw==}
+
   '@tamagui/simple-hash@2.3.0':
     resolution: {integrity: sha512-QES5SufFukS3SKItaPMhiTYBEu+XJ81/YuizI0z3TNJ7VzY7qEKPn3N9EhHQf5RZEI8ts5B4Qh9XYdo6Jyv1ng==}
 
+  '@tamagui/simple-hash@2.3.3':
+    resolution: {integrity: sha512-LAmaJRA67bFpI+JRhbxEbRyE+blQpBDap++SWN812F5YirKfhlFBRBn8M2X3wHKJLIgN4coXLNaw3+zyW/4nEg==}
+
   '@tamagui/sizable-context@2.3.0':
     resolution: {integrity: sha512-AG32RAII3apqABaAOX9fAmC01p6vvlwQFcAxGsXCTqeRFW8a00oqqqhRxc+eyDZE40oqGalniVPdrIKF9qcaFA==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/sizable-context@2.3.3':
+    resolution: {integrity: sha512-7dOoH0ZQJYP5RFymOdtXFhzi7MUT3oW3d9Ozu3FvjnfSZvpzE0uoBv/SkZca+yzyZJHAFka7E7gFIx763vCyfg==}
     peerDependencies:
       react: '>=19'
 
@@ -1486,6 +1593,11 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/spacer@2.3.3':
+    resolution: {integrity: sha512-8K3MaStowp+3WBB+epfOwMWjjQeyJ1//f15e923oo7nlTJJE1Vz/aiUHSB45PEgF7I/X5IUCsELFBJ6omQtqeQ==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/spinner@2.3.0':
     resolution: {integrity: sha512-YJvj2VdB8rOjbnDebg9SosdApTRwHOPbkjtiri+bXfkNJEhZKavAQE3RjeiXRXpAgnhjWbIfpQWvd57T8yWkvw==}
     peerDependencies:
@@ -1493,6 +1605,11 @@ packages:
 
   '@tamagui/stacks@2.3.0':
     resolution: {integrity: sha512-ydNOmf6ivw5Y8B8Og0IlqLQvRRh8Aw62lBzDAQ4dE7gMVc4fAcJI+p9bw0KirdRQNxhXUJsKmh05yOICrXyyPg==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/stacks@2.3.3':
+    resolution: {integrity: sha512-hj3cgWJeYZcDZOdqpigK7nGbjhaoqUALEVhJIvwOVxnqJmcTasxZLKfbWqrsgLqNgFz5lEeLrf34LIgfg6s6+A==}
     peerDependencies:
       react: '>=19'
 
@@ -1521,6 +1638,11 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/text@2.3.3':
+    resolution: {integrity: sha512-o9XGJelX6FC3AtVNDfoA17ZJk8QapNyBA4LIp3GspSsaTbn0nseLg2FpFwqJ10BKK8jOoa8XETmNba8mO6hYEA==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/theme-builder@2.3.0':
     resolution: {integrity: sha512-UhJxpFwsPsQdOORGm+hzxHGtMG99WpNVx3O46YpkQ5XL8riY1yQx824XXj0YqSDUxyrb0SIEaN9kkAJbjyT49w==}
 
@@ -1534,6 +1656,9 @@ packages:
 
   '@tamagui/timer@2.3.0':
     resolution: {integrity: sha512-MT9qNrTOeXpasfvmcU3G+8KWfLFCbPyZGZjeujiKCRcS397dJKliJ9TWmKvj6SXezGmRWeokaPoXO6hZEVxihw==}
+
+  '@tamagui/timer@2.3.3':
+    resolution: {integrity: sha512-CblP9/lkyRkh5mzJRk6xVrD9nWu4iFXo27a4oqgnsAnYaw7ZuiQya2I+6R+gs1SPAkyi8nN5J5kyCYv3dhAdqg==}
 
   '@tamagui/toast@2.3.0':
     resolution: {integrity: sha512-Bz+bV09kk0oFgRngFfwFTHTY9FEN7t2ITJWTWc24rLd8PNsL1H37VJFvVS6pxN+zrtx3/Wt8tSw6zEcBwaupSg==}
@@ -1552,6 +1677,9 @@ packages:
 
   '@tamagui/types@2.3.0':
     resolution: {integrity: sha512-p4xWtjCWqerXHw6/zGZn31vC2JxSQM8ZVkXIqOXuaX2mXJ2eYxL/z3ecDNnhkT8gFGZHqFZ1f8uMgSma3u5V/w==}
+
+  '@tamagui/types@2.3.3':
+    resolution: {integrity: sha512-CHrYoetkmbDyRC1vejPwxMAVGeD+Ljzb0V5kOSpOzcZMCIDxi/1t+GlMg7T0VLT694bWz/w0CYJ9w4n0H8PchQ==}
 
   '@tamagui/use-async@2.3.0':
     resolution: {integrity: sha512-tfprj+D24p6hMO1G1JtU5HEyTtGcAnsgRaozqrnr0vRYKLzyGV4XWTlz0hBfpyhhH6n68Gy977FsVSYc5BeUqw==}
@@ -1583,6 +1711,11 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/use-did-finish-ssr@2.3.3':
+    resolution: {integrity: sha512-dQ7el0BE/Ukp0YyL7F65JzgksomvXlMGwjCwTJ8vgrxX/2O+4pKdpNYn8BUmFYeiBgJR34643DFg1z8gFED1VQ==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/use-direction@2.3.0':
     resolution: {integrity: sha512-WaT520IOwlzMjLQR7lC6MqVudwwJ2DwUcBgHWMzhaYjPKT1FvnV/RNdcve7zWAekSMGVMvp7K6nbH06UwHzfBg==}
     peerDependencies:
@@ -1590,6 +1723,11 @@ packages:
 
   '@tamagui/use-element-layout@2.3.0':
     resolution: {integrity: sha512-0FJYrYN813OqXeFXdi/WAiQTbqVPvAiuyelpmRNB6aHZALHiAZjjeRwrOTJw8lBaEKYOAeeygu83kP/AmfeWkQ==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/use-element-layout@2.3.3':
+    resolution: {integrity: sha512-X28QVC6gMcQ9/8H0VusP/yiForGly1c9lXsNjf9rwilLtKUXdrLCPlLckLkLC9+KwAV57A6C4bo3i/L6dmeVBg==}
     peerDependencies:
       react: '>=19'
 
@@ -1603,8 +1741,18 @@ packages:
     peerDependencies:
       react: '>=19'
 
+  '@tamagui/use-event@2.3.3':
+    resolution: {integrity: sha512-o1XFISHViKzGByTdRCUtjxRx9erX4IySqfgYLu+X+zOClg9SxEU1LDniLkBlFlOhsLLFuFWy2oVWaFMhSrNwnw==}
+    peerDependencies:
+      react: '>=19'
+
   '@tamagui/use-force-update@2.3.0':
     resolution: {integrity: sha512-a7hCogA36X3dPBv2wbPVqSJ9sECHNIIiIKwjmYRLbdDg5h2gXjczSNjbnKq2i7pDMoahkXo3a78hkNoTmIXZew==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/use-force-update@2.3.3':
+    resolution: {integrity: sha512-Od8sUsiM77Pz/43uS93WPmCB+AFf1DvMEsWuEvlCH3JyRTlSdDPJlTzi6oe43gpL8azw+rxNilGkJF9kLLzkuw==}
     peerDependencies:
       react: '>=19'
 
@@ -1615,6 +1763,11 @@ packages:
 
   '@tamagui/use-presence@2.3.0':
     resolution: {integrity: sha512-fqQQWcmjeRDZW9gL4kdyLzxHTl0bNWtMXg74g6Nh6T8XEn0bJ1C/AHypQ7HFps7NFQQlAQVcXYU045POOuZ4fA==}
+    peerDependencies:
+      react: '>=19'
+
+  '@tamagui/use-presence@2.3.3':
+    resolution: {integrity: sha512-VMayqNJz2fkcH2oUoAQQnGV8hOmSQ0LzHmJVdgdalPsjeo2wJXMfcawEBi7yOltyiu74XHY1E8Gj9kfEa3p71g==}
     peerDependencies:
       react: '>=19'
 
@@ -1635,6 +1788,12 @@ packages:
 
   '@tamagui/web@2.3.0':
     resolution: {integrity: sha512-mmQMr3fNM5v+PgSa926XH4SgTMfnjAgEMkdKWxzolvXxz0zdSCY1wOukJxBEz2uT54QcngyUGYZbTP/zPjplxA==}
+    peerDependencies:
+      react: '>=19'
+      react-dom: '*'
+
+  '@tamagui/web@2.3.3':
+    resolution: {integrity: sha512-M5RdkGai6eenN3+0I8KTXhXlSfhnt7iYzFUa35GuWYon45WSWxNzjzkjstFx1pgaN+q4BY7QKZPURumMlwsAbg==}
     peerDependencies:
       react: '>=19'
       react-dom: '*'
@@ -1666,23 +1825,47 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@turf/distance@7.3.5':
-    resolution: {integrity: sha512-uQAC63zg/l91KUxzfhqio7Ii3+UXTrPOVJScIdRj6EO6+9XHI4kC+AdyIS4cPAv14sZfJLIBxzMnzcGrss+kEA==}
+  '@turf/along@6.5.0':
+    resolution: {integrity: sha512-LLyWQ0AARqJCmMcIEAXF4GEu8usmd4Kbz3qk1Oy5HoRNpZX47+i5exQtmIWKdqJ1MMhW26fCTXgpsEs5zgJ5gw==}
+
+  '@turf/bbox@7.3.5':
+    resolution: {integrity: sha512-oG1ya/HtBjAIg4TimbWx+nOYPbY0bCvt82Bq8tm6sBw3qqtbOyRSfDz79Sq90TnH7DXJprJ1qnVGKNtZ6jemfw==}
+
+  '@turf/bearing@6.5.0':
+    resolution: {integrity: sha512-dxINYhIEMzgDOztyMZc20I7ssYVNEpSv04VbMo5YPQsqa80KO3TFvbuCahMsCAW5z8Tncc8dwBlEFrmRjJG33A==}
+
+  '@turf/destination@6.5.0':
+    resolution: {integrity: sha512-4cnWQlNC8d1tItOz9B4pmJdWpXqS0vEvv65bI/Pj/genJnsL7evI0/Xw42RvEGROS481MPiU80xzvwxEvhQiMQ==}
+
+  '@turf/distance@6.5.0':
+    resolution: {integrity: sha512-xzykSLfoURec5qvQJcfifw/1mJa+5UwByZZ5TZ8iaqjGYN0vomhV9aiSLeYdUGtYRESZ+DYC/OzY+4RclZYgMg==}
+
+  '@turf/helpers@6.5.0':
+    resolution: {integrity: sha512-VbI1dV5bLFzohYYdgqwikdMVpe7pJ9X3E+dlr425wa2/sMJqYDhTO++ec38/pcPvPE6oD9WEEeU3Xu3gza+VPw==}
 
   '@turf/helpers@7.3.5':
     resolution: {integrity: sha512-E/NMGV5MwbjjP7AJXBtsanC3yY8N2MQ87IGdIgkB2ji5AtBpwnH4L3gEqpYN4RlCJJWbLbzO91BbKv2waUd0eg==}
 
-  '@turf/invariant@7.3.5':
-    resolution: {integrity: sha512-ZVIvsBvjr8lO7WxC5zYNjRsjSDvyGvWkJMjuWaJjTU8x+1tmfNnw3gDX/TI2Sit83gcRYLYkNo23lB/udqx/Hg==}
+  '@turf/invariant@6.5.0':
+    resolution: {integrity: sha512-Wv8PRNCtPD31UVbdJE/KVAWKe7l6US+lJItRR/HOEW3eh+U/JwRCSUl/KZ7bmjM/C+zLNoreM2TU6OoLACs4eg==}
 
-  '@turf/length@7.3.5':
-    resolution: {integrity: sha512-Bi+vEP54wt1ly3BRcCOP0nd2kGTYEhGk6haQxTpkrqr3XtmqDh8c3NowSgseN2cegIZRjwCOEC8eSsZ0JemJdA==}
+  '@turf/length@6.5.0':
+    resolution: {integrity: sha512-5pL5/pnw52fck3oRsHDcSGrj9HibvtlrZ0QNy2OcW8qBFDNgZ4jtl6U7eATVoyWPKBHszW3dWETW+iLV7UARig==}
+
+  '@turf/line-intersect@6.5.0':
+    resolution: {integrity: sha512-CS6R1tZvVQD390G9Ea4pmpM6mJGPWoL82jD46y0q1KSor9s6HupMIo1kY4Ny+AEYQl9jd21V3Scz20eldpbTVA==}
+
+  '@turf/line-segment@6.5.0':
+    resolution: {integrity: sha512-jI625Ho4jSuJESNq66Mmi290ZJ5pPZiQZruPVpmHkUw257Pew0alMmb6YrqYNnLUuiVVONxAAKXUVeeUGtycfw==}
+
+  '@turf/meta@6.5.0':
+    resolution: {integrity: sha512-RrArvtsV0vdsCBegoBtOalgdSOfkBrTJ07VkpiCnq/491W67hnMWmDu7e6Ztw0C3WldRYTXkg3SumfdzZxLBHA==}
 
   '@turf/meta@7.3.5':
     resolution: {integrity: sha512-r+ohqxoyqeigFB0oFrQx/YEHIkOKqcKpCjvZkvZs7Tkv+IFco5MezAd2zd4rzK+0DfFgDP3KpJc7HqrYjvEjhg==}
 
-  '@turf/nearest-point-on-line@7.3.5':
-    resolution: {integrity: sha512-MZn6OkEFZpjS6BNUANfqiHMIbQSivu7TNji3a+OAIrnPJ71vp8cbz0N2aVEa5M7I8ipvxoxAPIV3eqg3h280Vg==}
+  '@turf/nearest-point-on-line@6.5.0':
+    resolution: {integrity: sha512-WthrvddddvmymnC+Vf7BrkHGbDOUu6Z3/6bFYUGv1kxw8tiZ6n83/VG6kHz4poHOfS0RaNflzXSkmCi64fLBlg==}
 
   '@types/aria-query@5.0.4':
     resolution: {integrity: sha512-rfT93uj5s0PRL7EzccGMs3brplhcrghnDoV26NqKhCAS1hVo+WdNsPvE/yb6ilfr5hi2MEk6d5EWJTKdxg8jVw==}
@@ -1692,6 +1875,9 @@ packages:
 
   '@types/geojson@7946.0.16':
     resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
+
+  '@types/geojson@7946.0.8':
+    resolution: {integrity: sha512-1rkryxURpr6aWP7R786/UQOkJ3PcpQiWkAXBmdWc7ryFWqN6a4xfK7BtjXvFBKO9LjQ+MWQSWxYeZX1OApnArA==}
 
   '@types/istanbul-lib-coverage@2.0.6':
     resolution: {integrity: sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w==}
@@ -2031,6 +2217,10 @@ packages:
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+
+  debounce@2.2.0:
+    resolution: {integrity: sha512-Xks6RUDLZFdz8LIdR6q0MTH44k7FikOmnh5xkSjMig6ch45afc8sjTjRQf3P6ax8dMgcQrYO/AR2RGWURrruqw==}
+    engines: {node: '>=18'}
 
   debug@2.6.9:
     resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
@@ -2487,6 +2677,9 @@ packages:
     resolution: {integrity: sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==}
     engines: {node: '>=6.9.0'}
 
+  geojson-rbush@3.2.0:
+    resolution: {integrity: sha512-oVltQTXolxvsz1sZnutlSuLDEcQAKYC/uXt9zDzJJ6bu0W+baTI8LZBaTup5afzibEH4N3jlq2p+a152wlBJ7w==}
+
   get-caller-file@2.0.5:
     resolution: {integrity: sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==}
     engines: {node: 6.* || 8.* || >= 10.*}
@@ -2645,9 +2838,6 @@ packages:
     resolution: {integrity: sha512-/sM3dO2FOzXjKQhJuo0Q173wf2KOo8t4I8vHy6lF9poUp7bKT0/NHE8fPX23PwfhnykfqnC2xRxOnVw5XuGIaA==}
     engines: {node: '>=6'}
     hasBin: true
-
-  json-stringify-pretty-compact@4.0.0:
-    resolution: {integrity: sha512-3CNZ2DnrpByG9Nqj6Xo8vqbjT4F6N+tb4Gb28ESAZjYZ5yqvmc56J+/kuIwkaAMOyblTQhUW7PxMkUb8Q36N3Q==}
 
   json5@2.2.3:
     resolution: {integrity: sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==}
@@ -2888,9 +3078,6 @@ packages:
     resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==}
     engines: {node: 18 || 20 || >=22}
 
-  minimist@1.2.8:
-    resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
-
   minipass@7.1.3:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
@@ -3114,12 +3301,15 @@ packages:
   queue@6.0.2:
     resolution: {integrity: sha512-iHZWu+q3IdFZFX36ro/lKBkSvfkztY5Y7HMiPlOUjhupPcG2JMfst2KKEpu5XndviX/3UhFbRngUPNKtgvtZiA==}
 
-  quickselect@3.0.0:
-    resolution: {integrity: sha512-XdjUArbK4Bm5fLLvlm5KpTFOiOThgfWWI4axAZDWg4E/0mKdZyI9tNEfds27qCi1ze/vwTR16kvmmGhRra3c2g==}
+  quickselect@2.0.0:
+    resolution: {integrity: sha512-RKJ22hX8mHe3Y6wH/N3wCM6BWtjaxIyyUIkpHOvfFnxdI4yD4tBXEBKSbriGujF6jnSVkJrffuo6vxACiSSxIw==}
 
   range-parser@1.2.1:
     resolution: {integrity: sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==}
     engines: {node: '>= 0.6'}
+
+  rbush@3.0.1:
+    resolution: {integrity: sha512-XRaVO0YecOpEuIvbhbpTrZgoiI6xBlz6hnlr6EHhd+0x9ase6EmeN+hdwwUaJvLcsFFQ8iWVF1GAK1yB0BWi0w==}
 
   react-devtools-core@6.1.5:
     resolution: {integrity: sha512-ePrwPfxAnB+7hgnEr8vpKxL9cmnp7F322t8oqcPshbIQQhDKgFDW4tjhF2wjVbdXF9O/nyuy3sQWd9JGpiLPvA==}
@@ -3531,9 +3721,6 @@ packages:
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
-
-  tinyqueue@3.0.0:
-    resolution: {integrity: sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==}
 
   tmpl@1.0.5:
     resolution: {integrity: sha512-3f0uOEAQwIqGuWW2MVzYg8fV/QNnc/IpuJNG837rLuczAaLVHslWHZQj4IGiEl5Hs3kkbhwL9Ab7Hrsmuj+Smw==}
@@ -4730,33 +4917,6 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@mapbox/jsonlint-lines-primitives@2.0.2': {}
-
-  '@mapbox/unitbezier@0.0.1': {}
-
-  '@maplibre/maplibre-gl-style-spec@24.8.5':
-    dependencies:
-      '@mapbox/jsonlint-lines-primitives': 2.0.2
-      '@mapbox/unitbezier': 0.0.1
-      json-stringify-pretty-compact: 4.0.0
-      minimist: 1.2.8
-      quickselect: 3.0.0
-      tinyqueue: 3.0.0
-
-  '@maplibre/maplibre-react-native@11.3.4(@types/geojson@7946.0.16)(@types/react@19.2.17)(expo@56.0.12)(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      '@maplibre/maplibre-gl-style-spec': 24.8.5
-      '@turf/distance': 7.3.5
-      '@turf/helpers': 7.3.5
-      '@turf/length': 7.3.5
-      '@turf/nearest-point-on-line': 7.3.5
-      react: 19.2.3
-      react-native: 0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3)
-    optionalDependencies:
-      '@types/geojson': 7946.0.16
-      '@types/react': 19.2.17
-      expo: 56.0.12(@babel/core@7.29.7)(@expo/dom-webview@56.0.5)(@expo/metro-runtime@56.0.15)(expo-router@56.2.11)(react-dom@19.2.3(react@19.2.3))(react-native-web@0.21.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-native-worklets@0.8.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(typescript@6.0.3)
-
   '@radix-ui/primitive@1.1.4': {}
 
   '@radix-ui/react-collection@1.1.10(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
@@ -5119,6 +5279,21 @@ snapshots:
     dependencies:
       nanoid: 3.3.12
 
+  '@rnmapbox/maps@10.3.1(expo@56.0.12)(react-dom@19.2.3(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@turf/along': 6.5.0
+      '@turf/distance': 6.5.0
+      '@turf/helpers': 6.5.0
+      '@turf/length': 6.5.0
+      '@turf/nearest-point-on-line': 6.5.0
+      '@types/geojson': 7946.0.16
+      debounce: 2.2.0
+      react: 19.2.3
+      react-native: 0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3)
+    optionalDependencies:
+      expo: 56.0.12(@babel/core@7.29.7)(@expo/dom-webview@56.0.5)(@expo/metro-runtime@56.0.15)(expo-router@56.2.11)(react-dom@19.2.3(react@19.2.3))(react-native-web@0.21.2(react-dom@19.2.3(react@19.2.3))(react@19.2.3))(react-native-worklets@0.8.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(typescript@6.0.3)
+      react-dom: 19.2.3(react@19.2.3)
+
   '@sinclair/typebox@0.27.10': {}
 
   '@tamagui/accordion@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
@@ -5192,6 +5367,8 @@ snapshots:
 
   '@tamagui/animation-helpers@2.3.0': {}
 
+  '@tamagui/animation-helpers@2.3.3': {}
+
   '@tamagui/animations-css@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/animation-helpers': 2.3.0
@@ -5199,6 +5376,16 @@ snapshots:
       '@tamagui/cubic-bezier-animator': 2.3.0
       '@tamagui/use-presence': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+      react-dom: 19.2.3(react@19.2.3)
+
+  '@tamagui/animations-css@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/animation-helpers': 2.3.3
+      '@tamagui/constants': 2.3.3(react@19.2.3)
+      '@tamagui/cubic-bezier-animator': 2.3.3
+      '@tamagui/use-presence': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
 
@@ -5219,6 +5406,16 @@ snapshots:
       '@tamagui/constants': 2.3.0(react@19.2.3)
       '@tamagui/use-presence': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
+  '@tamagui/animations-react-native@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/animation-helpers': 2.3.3
+      '@tamagui/constants': 2.3.3(react@19.2.3)
+      '@tamagui/use-presence': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
     transitivePeerDependencies:
       - react-dom
@@ -5258,6 +5455,22 @@ snapshots:
       '@tamagui/stacks': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/text': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
+  '@tamagui/button@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/config-default': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/core': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/font-size': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/get-button-sized': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/helpers': 2.3.3(react@19.2.3)
+      '@tamagui/helpers-tamagui': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/spacer': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/stacks': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/text': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
     transitivePeerDependencies:
       - react-dom
@@ -5341,6 +5554,10 @@ snapshots:
     dependencies:
       react: 19.2.3
 
+  '@tamagui/compose-refs@2.3.3(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
   '@tamagui/config-default@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/animations-css': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -5348,6 +5565,17 @@ snapshots:
       '@tamagui/core': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/shorthands': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
+  '@tamagui/config-default@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/animations-css': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/animations-react-native': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/core': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/shorthands': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
     transitivePeerDependencies:
       - react
       - react-dom
@@ -5377,6 +5605,10 @@ snapshots:
     dependencies:
       react: 19.2.3
 
+  '@tamagui/constants@2.3.3(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
   '@tamagui/context-menu@2.3.0(react-dom@19.2.3(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/create-menu': 2.3.0(react-dom@19.2.3(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
@@ -5397,6 +5629,18 @@ snapshots:
       '@tamagui/use-element-layout': 2.3.0(react@19.2.3)
       '@tamagui/use-event': 2.3.0(react@19.2.3)
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
+  '@tamagui/core@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/helpers': 2.3.3(react@19.2.3)
+      '@tamagui/react-native-media-driver': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/react-native-use-pressable': 2.3.3(react@19.2.3)
+      '@tamagui/use-element-layout': 2.3.3(react@19.2.3)
+      '@tamagui/use-event': 2.3.3(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
     transitivePeerDependencies:
       - react-dom
@@ -5439,6 +5683,8 @@ snapshots:
       - react-dom
 
   '@tamagui/cubic-bezier-animator@2.3.0': {}
+
+  '@tamagui/cubic-bezier-animator@2.3.3': {}
 
   '@tamagui/dialog@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
@@ -5543,6 +5789,13 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/font-size@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/core': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/form@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/core': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -5559,6 +5812,14 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/get-button-sized@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/get-token': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/get-font-sized@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/constants': 2.3.0(react@19.2.3)
@@ -5567,9 +5828,24 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/get-font-sized@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/constants': 2.3.3(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/get-token@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
+  '@tamagui/get-token@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
     transitivePeerDependencies:
       - react-dom
@@ -5586,6 +5862,14 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/helpers-icon@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/core': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/sizable-context': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/helpers-tamagui@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/helpers': 2.3.0(react@19.2.3)
@@ -5594,10 +5878,24 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/helpers-tamagui@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/helpers': 2.3.3(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/helpers@2.3.0(react@19.2.3)':
     dependencies:
       '@tamagui/constants': 2.3.0(react@19.2.3)
       '@tamagui/simple-hash': 2.3.0
+      react: 19.2.3
+
+  '@tamagui/helpers@2.3.3(react@19.2.3)':
+    dependencies:
+      '@tamagui/constants': 2.3.3(react@19.2.3)
+      '@tamagui/simple-hash': 2.3.3
       react: 19.2.3
 
   '@tamagui/image@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
@@ -5628,6 +5926,10 @@ snapshots:
       - react-dom
 
   '@tamagui/is-equal-shallow@2.3.0(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
+  '@tamagui/is-equal-shallow@2.3.3(react@19.2.3)':
     dependencies:
       react: 19.2.3
 
@@ -5668,6 +5970,14 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/lucide-icons-2@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/core': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/helpers-icon': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/menu@2.3.0(react-dom@19.2.3(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/core': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -5686,7 +5996,15 @@ snapshots:
     dependencies:
       react: 19.2.3
 
+  '@tamagui/native@2.3.3(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
   '@tamagui/normalize-css-color@2.3.0':
+    dependencies:
+      '@react-native/normalize-color': 2.1.0
+
+  '@tamagui/normalize-css-color@2.3.3':
     dependencies:
       '@react-native/normalize-color': 2.1.0
 
@@ -5799,7 +6117,18 @@ snapshots:
       - react
       - react-dom
 
+  '@tamagui/react-native-media-driver@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
   '@tamagui/react-native-use-pressable@2.3.0(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
+  '@tamagui/react-native-use-pressable@2.3.3(react@19.2.3)':
     dependencies:
       react: 19.2.3
 
@@ -5909,11 +6238,27 @@ snapshots:
       - react
       - react-dom
 
+  '@tamagui/shorthands@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+    transitivePeerDependencies:
+      - react
+      - react-dom
+
   '@tamagui/simple-hash@2.3.0': {}
+
+  '@tamagui/simple-hash@2.3.3': {}
 
   '@tamagui/sizable-context@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/core': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
+  '@tamagui/sizable-context@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/core': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
     transitivePeerDependencies:
       - react-dom
@@ -5941,6 +6286,13 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/spacer@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/spinner@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/core': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -5954,6 +6306,15 @@ snapshots:
       '@tamagui/core': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/get-button-sized': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
+  '@tamagui/stacks@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/core': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/get-button-sized': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
     transitivePeerDependencies:
       - react-dom
@@ -6019,6 +6380,15 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
+  '@tamagui/text@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/get-font-sized': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/helpers-tamagui': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
   '@tamagui/theme-builder@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/create-theme': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -6049,6 +6419,8 @@ snapshots:
       - react-dom
 
   '@tamagui/timer@2.3.0': {}
+
+  '@tamagui/timer@2.3.3': {}
 
   '@tamagui/toast@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
@@ -6112,6 +6484,8 @@ snapshots:
 
   '@tamagui/types@2.3.0': {}
 
+  '@tamagui/types@2.3.3': {}
+
   '@tamagui/use-async@2.3.0(react@19.2.3)':
     dependencies:
       react: 19.2.3
@@ -6138,6 +6512,10 @@ snapshots:
     dependencies:
       react: 19.2.3
 
+  '@tamagui/use-did-finish-ssr@2.3.3(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
   '@tamagui/use-direction@2.3.0(react@19.2.3)':
     dependencies:
       react: 19.2.3
@@ -6146,6 +6524,12 @@ snapshots:
     dependencies:
       '@tamagui/constants': 2.3.0(react@19.2.3)
       '@tamagui/is-equal-shallow': 2.3.0(react@19.2.3)
+      react: 19.2.3
+
+  '@tamagui/use-element-layout@2.3.3(react@19.2.3)':
+    dependencies:
+      '@tamagui/constants': 2.3.3(react@19.2.3)
+      '@tamagui/is-equal-shallow': 2.3.3(react@19.2.3)
       react: 19.2.3
 
   '@tamagui/use-escape-keydown@2.3.0(react@19.2.3)':
@@ -6157,7 +6541,15 @@ snapshots:
     dependencies:
       react: 19.2.3
 
+  '@tamagui/use-event@2.3.3(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
   '@tamagui/use-force-update@2.3.0(react@19.2.3)':
+    dependencies:
+      react: 19.2.3
+
+  '@tamagui/use-force-update@2.3.3(react@19.2.3)':
     dependencies:
       react: 19.2.3
 
@@ -6168,6 +6560,13 @@ snapshots:
   '@tamagui/use-presence@2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@tamagui/web': 2.3.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react: 19.2.3
+    transitivePeerDependencies:
+      - react-dom
+
+  '@tamagui/use-presence@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/web': 2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react: 19.2.3
     transitivePeerDependencies:
       - react-dom
@@ -6201,6 +6600,22 @@ snapshots:
       '@tamagui/use-did-finish-ssr': 2.3.0(react@19.2.3)
       '@tamagui/use-event': 2.3.0(react@19.2.3)
       '@tamagui/use-force-update': 2.3.0(react@19.2.3)
+      react: 19.2.3
+      react-dom: 19.2.3(react@19.2.3)
+
+  '@tamagui/web@2.3.3(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
+    dependencies:
+      '@tamagui/compose-refs': 2.3.3(react@19.2.3)
+      '@tamagui/constants': 2.3.3(react@19.2.3)
+      '@tamagui/helpers': 2.3.3(react@19.2.3)
+      '@tamagui/is-equal-shallow': 2.3.3(react@19.2.3)
+      '@tamagui/native': 2.3.3(react@19.2.3)
+      '@tamagui/normalize-css-color': 2.3.3
+      '@tamagui/timer': 2.3.3
+      '@tamagui/types': 2.3.3
+      '@tamagui/use-did-finish-ssr': 2.3.3(react@19.2.3)
+      '@tamagui/use-event': 2.3.3(react@19.2.3)
+      '@tamagui/use-force-update': 2.3.3(react@19.2.3)
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
 
@@ -6239,31 +6654,70 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.1
 
-  '@turf/distance@7.3.5':
+  '@turf/along@6.5.0':
+    dependencies:
+      '@turf/bearing': 6.5.0
+      '@turf/destination': 6.5.0
+      '@turf/distance': 6.5.0
+      '@turf/helpers': 6.5.0
+      '@turf/invariant': 6.5.0
+
+  '@turf/bbox@7.3.5':
     dependencies:
       '@turf/helpers': 7.3.5
-      '@turf/invariant': 7.3.5
+      '@turf/meta': 7.3.5
       '@types/geojson': 7946.0.16
       tslib: 2.8.1
+
+  '@turf/bearing@6.5.0':
+    dependencies:
+      '@turf/helpers': 6.5.0
+      '@turf/invariant': 6.5.0
+
+  '@turf/destination@6.5.0':
+    dependencies:
+      '@turf/helpers': 6.5.0
+      '@turf/invariant': 6.5.0
+
+  '@turf/distance@6.5.0':
+    dependencies:
+      '@turf/helpers': 6.5.0
+      '@turf/invariant': 6.5.0
+
+  '@turf/helpers@6.5.0': {}
 
   '@turf/helpers@7.3.5':
     dependencies:
       '@types/geojson': 7946.0.16
       tslib: 2.8.1
 
-  '@turf/invariant@7.3.5':
+  '@turf/invariant@6.5.0':
     dependencies:
-      '@turf/helpers': 7.3.5
-      '@types/geojson': 7946.0.16
-      tslib: 2.8.1
+      '@turf/helpers': 6.5.0
 
-  '@turf/length@7.3.5':
+  '@turf/length@6.5.0':
     dependencies:
-      '@turf/distance': 7.3.5
-      '@turf/helpers': 7.3.5
-      '@turf/meta': 7.3.5
-      '@types/geojson': 7946.0.16
-      tslib: 2.8.1
+      '@turf/distance': 6.5.0
+      '@turf/helpers': 6.5.0
+      '@turf/meta': 6.5.0
+
+  '@turf/line-intersect@6.5.0':
+    dependencies:
+      '@turf/helpers': 6.5.0
+      '@turf/invariant': 6.5.0
+      '@turf/line-segment': 6.5.0
+      '@turf/meta': 6.5.0
+      geojson-rbush: 3.2.0
+
+  '@turf/line-segment@6.5.0':
+    dependencies:
+      '@turf/helpers': 6.5.0
+      '@turf/invariant': 6.5.0
+      '@turf/meta': 6.5.0
+
+  '@turf/meta@6.5.0':
+    dependencies:
+      '@turf/helpers': 6.5.0
 
   '@turf/meta@7.3.5':
     dependencies:
@@ -6271,20 +6725,23 @@ snapshots:
       '@types/geojson': 7946.0.16
       tslib: 2.8.1
 
-  '@turf/nearest-point-on-line@7.3.5':
+  '@turf/nearest-point-on-line@6.5.0':
     dependencies:
-      '@turf/distance': 7.3.5
-      '@turf/helpers': 7.3.5
-      '@turf/invariant': 7.3.5
-      '@turf/meta': 7.3.5
-      '@types/geojson': 7946.0.16
-      tslib: 2.8.1
+      '@turf/bearing': 6.5.0
+      '@turf/destination': 6.5.0
+      '@turf/distance': 6.5.0
+      '@turf/helpers': 6.5.0
+      '@turf/invariant': 6.5.0
+      '@turf/line-intersect': 6.5.0
+      '@turf/meta': 6.5.0
 
   '@types/aria-query@5.0.4': {}
 
   '@types/emscripten@1.41.5': {}
 
   '@types/geojson@7946.0.16': {}
+
+  '@types/geojson@7946.0.8': {}
 
   '@types/istanbul-lib-coverage@2.0.6': {}
 
@@ -6677,6 +7134,8 @@ snapshots:
   css.escape@1.5.1: {}
 
   csstype@3.2.3: {}
+
+  debounce@2.2.0: {}
 
   debug@2.6.9:
     dependencies:
@@ -7141,6 +7600,14 @@ snapshots:
 
   gensync@1.0.0-beta.2: {}
 
+  geojson-rbush@3.2.0:
+    dependencies:
+      '@turf/bbox': 7.3.5
+      '@turf/helpers': 6.5.0
+      '@turf/meta': 6.5.0
+      '@types/geojson': 7946.0.8
+      rbush: 3.0.1
+
   get-caller-file@2.0.5: {}
 
   get-nonce@1.0.1: {}
@@ -7282,8 +7749,6 @@ snapshots:
   jsc-safe-url@0.2.4: {}
 
   jsesc@3.1.0: {}
-
-  json-stringify-pretty-compact@4.0.0: {}
 
   json5@2.2.3: {}
 
@@ -7594,8 +8059,6 @@ snapshots:
     dependencies:
       brace-expansion: 5.0.6
 
-  minimist@1.2.8: {}
-
   minipass@7.1.3: {}
 
   mkdirp@1.0.4: {}
@@ -7788,9 +8251,13 @@ snapshots:
     dependencies:
       inherits: 2.0.4
 
-  quickselect@3.0.0: {}
+  quickselect@2.0.0: {}
 
   range-parser@1.2.1: {}
+
+  rbush@3.0.1:
+    dependencies:
+      quickselect: 2.0.0
 
   react-devtools-core@6.1.5:
     dependencies:
@@ -8289,8 +8756,6 @@ snapshots:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.4)
       picomatch: 4.0.4
-
-  tinyqueue@3.0.0: {}
 
   tmpl@1.0.5: {}
 

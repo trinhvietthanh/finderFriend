@@ -1,90 +1,109 @@
-import { generateInviteToken, hashToken } from '@/src/lib/qr';
+// QR invite links — backed by the FastAPI `friends` module.
+//   POST   /friends/invite-links              → create (returns token + deep_link)
+//   GET    /friends/invite-links              → list mine
+//   GET    /friends/invite-links/{token}      → preview (who invited)
+//   POST   /friends/invite-links/{token}/accept → accept (mutual friendship)
+//   DELETE /friends/invite-links/{id}         → revoke
+//
+// The backend invite is permission-less (accepting = mutual friendship), so the
+// per-permission fields the consent UI shows are defaulted on the client.
 
-import { ApiError, delay, minutesFromNow, nowIso, uid } from './client';
-import { addAudit, getDb, persist } from './mockDb';
+import { mapUser } from './auth';
+import { authedFetch } from './client';
 import type {
+  ApiUser,
   CreateInviteInput,
   InvitePreview,
-  LocationPoint,
   TrackingInvite,
   TrackingRelationship,
-  User,
 } from './types';
 
-function requireCurrentUserId(db: Awaited<ReturnType<typeof getDb>>): string {
-  if (!db.currentUserId) throw new ApiError('Chưa đăng nhập', 401);
-  return db.currentUserId;
+interface ApiInviteLinkRead {
+  id: number;
+  token: string;
+  deep_link: string;
+  max_uses: number;
+  used_count: number;
+  expires_at: string;
+  created_at: string;
+}
+
+interface ApiInviteLinkInfo {
+  id: number;
+  max_uses: number;
+  used_count: number;
+  expires_at: string;
+  revoked_at: string | null;
+  active: boolean;
+  created_at: string;
+}
+
+interface ApiInviteLinkPreview {
+  inviter: ApiUser;
+  max_uses: number;
+  used_count: number;
+  expires_at: string;
+}
+
+interface ApiAcceptResult {
+  friend: ApiUser;
+  already_friends: boolean;
 }
 
 export interface CreatedInvite {
   invite: TrackingInvite;
-  /** Raw token, returned exactly once for rendering the QR. Only its hash is stored. */
   token: string;
   url: string;
 }
 
-// POST /api/tracking-invites
+function minutesUntil(iso: string): number {
+  return Math.max(0, Math.round((new Date(iso).getTime() - Date.now()) / 60_000));
+}
+
+// POST /friends/invite-links
 export async function createInvite(input: CreateInviteInput): Promise<CreatedInvite> {
-  await delay();
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-
-  const token = generateInviteToken();
-  const tokenHash = await hashToken(token);
-
+  const res = await authedFetch<ApiInviteLinkRead>('/friends/invite-links', {
+    method: 'POST',
+    body: { expires_in_minutes: input.inviteValidMinutes, max_uses: input.maxUses },
+  });
   const invite: TrackingInvite = {
-    id: uid('inv'),
-    createdBy: userId,
-    title: input.title?.trim() || undefined,
+    id: String(res.id),
+    createdBy: '',
+    title: input.title,
     permissionCurrentLocation: input.permissionCurrentLocation,
     permissionLocationHistory: input.permissionLocationHistory,
     permissionAlerts: input.permissionAlerts,
     locationPrecision: input.locationPrecision,
     shareDurationMinutes: input.shareDurationMinutes,
-    maxUses: input.maxUses,
-    usedCount: 0,
-    expiresAt: minutesFromNow(input.inviteValidMinutes),
+    maxUses: res.max_uses,
+    usedCount: res.used_count,
+    expiresAt: res.expires_at,
     status: 'active',
-    createdAt: nowIso(),
+    createdAt: res.created_at,
   };
-  db.invites.push(invite);
-  db.inviteTokens.push({ inviteId: invite.id, tokenHash });
-  addAudit(db, 'tracking_invite_created', { actorUserId: userId, metadata: { inviteId: invite.id } });
-  await persist();
-
-  return { invite, token, url: `finderfriend://tracking-invite?token=${token}` };
+  return { invite, token: res.token, url: res.deep_link };
 }
 
-async function findInviteByToken(
-  db: Awaited<ReturnType<typeof getDb>>,
-  token: string
-): Promise<TrackingInvite> {
-  const tokenHash = await hashToken(token);
-  const ref = db.inviteTokens.find((t) => t.tokenHash === tokenHash);
-  const invite = ref && db.invites.find((i) => i.id === ref.inviteId);
-  if (!invite) throw new ApiError('Mã QR không hợp lệ', 404);
-  return invite;
-}
-
-function assertUsable(invite: TrackingInvite): void {
-  if (invite.status === 'revoked') throw new ApiError('Lời mời đã bị thu hồi', 410);
-  if (invite.status === 'used' || invite.usedCount >= invite.maxUses) {
-    throw new ApiError('Mã QR đã được sử dụng', 410);
-  }
-  if (new Date(invite.expiresAt).getTime() < Date.now()) {
-    invite.status = 'expired';
-    throw new ApiError('Mã QR đã hết hạn', 410);
-  }
-}
-
-// GET /api/tracking-invites/{token}
+// GET /friends/invite-links/{token}
 export async function getInvitePreview(token: string): Promise<InvitePreview> {
-  await delay();
-  const db = await getDb();
-  const invite = await findInviteByToken(db, token);
-  assertUsable(invite);
-  const creator = db.users.find((u) => u.id === invite.createdBy);
-  if (!creator) throw new ApiError('Người mời không tồn tại', 404);
+  const res = await authedFetch<ApiInviteLinkPreview>(
+    `/friends/invite-links/${encodeURIComponent(token)}`,
+  );
+  const creator = mapUser(res.inviter);
+  const invite: TrackingInvite = {
+    id: '',
+    createdBy: creator.id,
+    permissionCurrentLocation: true,
+    permissionLocationHistory: true,
+    permissionAlerts: true,
+    locationPrecision: 'exact',
+    shareDurationMinutes: minutesUntil(res.expires_at),
+    maxUses: res.max_uses,
+    usedCount: res.used_count,
+    expiresAt: res.expires_at,
+    status: 'active',
+    createdAt: new Date().toISOString(),
+  };
   return {
     invite,
     creator: { id: creator.id, fullName: creator.fullName, avatarUrl: creator.avatarUrl },
@@ -97,117 +116,67 @@ export interface AcceptInviteOverrides {
   canReceiveAlerts?: boolean;
 }
 
-/** Create a synthetic contact so the QR round-trip is demoable on a single device. */
-function createDemoContact(db: Awaited<ReturnType<typeof getDb>>): User {
-  const n = db.users.filter((u) => u.fullName.startsWith('Khách quét QR')).length + 1;
-  const ts = nowIso();
-  const user: User = {
-    id: uid('usr'),
-    fullName: `Khách quét QR ${n}`,
-    email: `guest${n}.${Date.now()}@finder.app`,
-    status: 'active',
-    createdAt: ts,
-    updatedAt: ts,
-  };
-  db.users.push(user);
-  db.privacy.push({
-    userId: user.id,
-    allowLocationSharing: true,
-    locationPrecision: 'exact',
-    defaultShareDurationMinutes: 1440,
-    allowLocationHistory: true,
-    historyRetentionDays: 7,
-    updateIntervalSeconds: 30,
-  });
-  const point: LocationPoint = {
-    id: uid('loc'),
-    userId: user.id,
-    latitude: 21.0278 + (Math.random() - 0.5) * 0.02,
-    longitude: 105.8342 + (Math.random() - 0.5) * 0.02,
-    accuracyMeters: 15,
-    batteryLevel: 50 + Math.floor(Math.random() * 50),
-    source: 'gps',
-    recordedAt: ts,
-  };
-  db.locations.push(point);
-  return user;
-}
-
-// POST /api/tracking-invites/{token}/accept
+// POST /friends/invite-links/{token}/accept
 export async function acceptInvite(
   token: string,
-  overrides: AcceptInviteOverrides = {}
+  _overrides: AcceptInviteOverrides = {},
 ): Promise<TrackingRelationship> {
-  await delay();
-  const db = await getDb();
-  const currentUserId = requireCurrentUserId(db);
-  const invite = await findInviteByToken(db, token);
-  assertUsable(invite);
-
-  // The person scanning consents to be tracked → they are the target.
-  // On a single device the creator is the current user, so spin up a demo
-  // contact to play the role of the scanner.
-  const target =
-    invite.createdBy === currentUserId ? createDemoContact(db) : db.users.find((u) => u.id === currentUserId)!;
-
-  const ts = nowIso();
-  const relationship: TrackingRelationship = {
-    id: uid('rel'),
-    followerUserId: invite.createdBy,
-    targetUserId: target.id,
-    inviteId: invite.id,
+  const res = await authedFetch<ApiAcceptResult>(
+    `/friends/invite-links/${encodeURIComponent(token)}/accept`,
+    { method: 'POST' },
+  );
+  const friendId = String(res.friend.id);
+  const now = new Date().toISOString();
+  return {
+    id: friendId,
+    followerUserId: friendId,
+    targetUserId: '',
+    inviteId: undefined,
     status: 'active',
-    canViewCurrentLocation: overrides.canViewCurrentLocation ?? invite.permissionCurrentLocation,
-    canViewLocationHistory: overrides.canViewLocationHistory ?? invite.permissionLocationHistory,
-    canReceiveAlerts: overrides.canReceiveAlerts ?? invite.permissionAlerts,
-    locationPrecision: invite.locationPrecision,
-    startsAt: ts,
-    expiresAt: minutesFromNow(invite.shareDurationMinutes),
-    createdAt: ts,
-    updatedAt: ts,
+    canViewCurrentLocation: true,
+    canViewLocationHistory: true,
+    canReceiveAlerts: true,
+    locationPrecision: 'exact',
+    startsAt: now,
+    createdAt: now,
+    updatedAt: now,
   };
-  db.relationships.push(relationship);
-
-  invite.usedCount += 1;
-  if (invite.usedCount >= invite.maxUses) invite.status = 'used';
-  addAudit(db, 'tracking_invite_accepted', {
-    actorUserId: target.id,
-    targetUserId: target.id,
-    metadata: { inviteId: invite.id, followerUserId: invite.createdBy },
-  });
-  await persist();
-  return relationship;
 }
 
-// POST /api/tracking-invites/{token}/reject
-export async function rejectInvite(token: string): Promise<void> {
-  await delay();
-  const db = await getDb();
-  const invite = await findInviteByToken(db, token);
-  addAudit(db, 'tracking_invite_rejected', {
-    actorUserId: db.currentUserId ?? undefined,
-    metadata: { inviteId: invite.id },
-  });
-  await persist();
+/** No backend endpoint — declining a scanned QR is purely client-side. */
+export async function rejectInvite(_token: string): Promise<void> {
+  return;
 }
 
-// DELETE /api/tracking-invites/{inviteId}
+// DELETE /friends/invite-links/{id}
 export async function revokeInvite(inviteId: string): Promise<void> {
-  await delay();
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  const invite = db.invites.find((i) => i.id === inviteId && i.createdBy === userId);
-  if (!invite) throw new ApiError('Không tìm thấy lời mời', 404);
-  invite.status = 'revoked';
-  await persist();
+  await authedFetch<void>(`/friends/invite-links/${inviteId}`, {
+    method: 'DELETE',
+    allowEmpty: true,
+  });
 }
 
-// GET own invites (helper for the create screen history).
+// GET /friends/invite-links
 export async function listMyInvites(): Promise<TrackingInvite[]> {
-  await delay(120);
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  return db.invites
-    .filter((i) => i.createdBy === userId)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const links = await authedFetch<ApiInviteLinkInfo[]>('/friends/invite-links');
+  return links.map((l) => ({
+    id: String(l.id),
+    createdBy: '',
+    permissionCurrentLocation: true,
+    permissionLocationHistory: true,
+    permissionAlerts: true,
+    locationPrecision: 'exact',
+    shareDurationMinutes: minutesUntil(l.expires_at),
+    maxUses: l.max_uses,
+    usedCount: l.used_count,
+    expiresAt: l.expires_at,
+    status: l.revoked_at
+      ? 'revoked'
+      : l.active
+        ? 'active'
+        : l.used_count >= l.max_uses
+          ? 'used'
+          : 'expired',
+    createdAt: l.created_at,
+  }));
 }

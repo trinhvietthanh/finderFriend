@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import Mapbox from '@rnmapbox/maps';
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -8,7 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TamaguiProvider } from 'tamagui';
 
 import '@/src/i18n';
-import { initMap } from '@/src/lib/maplibre';
+import { MAPBOX_ACCESS_TOKEN } from '@/src/lib/mapbox';
 import { useAuthStore } from '@/src/store/authStore';
 import tamaguiConfig from '../tamagui.config';
 
@@ -19,7 +20,9 @@ export const unstable_settings = {
 };
 
 SplashScreen.preventAutoHideAsync();
-initMap();
+
+// Configure the Mapbox token once for every MapView in the app.
+if (MAPBOX_ACCESS_TOKEN) Mapbox.setAccessToken(MAPBOX_ACCESS_TOKEN);
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 10_000, retry: 1 } },

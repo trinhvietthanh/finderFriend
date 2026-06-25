@@ -4,8 +4,8 @@ const base = require("./app.json");
 /** @type {import('expo/config').ExpoConfig} */
 module.exports = {
   ...base.expo,
-  plugins: [
-    ...base.expo.plugins,
-    "@maplibre/maplibre-react-native",
-  ],
+  extra: {
+    expoPublicApiKey: process.env.EXPO_PUBLIC_API_URL,
+    mapboxAccessToken: process.env.EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN,
+  },
 };

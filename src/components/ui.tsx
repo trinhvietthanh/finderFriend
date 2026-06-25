@@ -124,7 +124,7 @@ export function Button({
       ]}
     >
       <LinearGradient
-        colors={GRADIENT_MAP[variant] as [string, string, ...string[]]}
+        colors={GRADIENT_MAP[variant] as readonly [string, string, ...string[]]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.button}

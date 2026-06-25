@@ -66,7 +66,9 @@
     "nearbyNow": "Quanh đây",
     "friends": "Bạn bè ⌄",
     "empty": "Chưa có bạn nào.",
-    "emptyHint": "Bấm ＋ để tạo mã QR mời bạn bè kết nối nha."
+    "emptyHint": "Bấm ＋ để tạo mã QR mời bạn bè kết nối nha.",
+    "me": "Tôi",
+    "mapTokenHint": "Bản đồ xem trước. Đặt EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN để hiện bản đồ thật."
   },
   "personCard": {
     "paused": "Đang tạm dừng chia sẻ",

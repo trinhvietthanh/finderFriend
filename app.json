@@ -55,8 +55,14 @@
         }
       ],
       "expo-notifications",
-      "expo-localization"
-    ],
+      [
+        "@rnmapbox/maps",
+        {
+          "RNMapboxMapsImpl": "mapbox",
+          "RNMAPBOX_MAPS_DOWNLOAD_TOKEN": "${RNMapboxMapsDownloadToken}"
+        }
+      ]
+      ],
     "experiments": {
       "typedRoutes": true
     }

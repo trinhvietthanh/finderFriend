@@ -1,5 +1,4 @@
 // Real backend integration for FinderFriend auth.
-// Endpoints (see ~/Desktop/demo/api/src/modules/auth/router.py):
 //   POST /auth/register    body: { email?, phone?, full_name?, password, device? }
 //                          → { access_token, refresh_token, token_type, session_id } (201)
 //   POST /auth/login       body: { identifier, password, device? }
@@ -9,7 +8,6 @@
 //   POST /auth/password/forgot  body: { identifier }
 //   GET  /users/me         Bearer-auth → UserRead
 
-import { apiFetch, ApiError } from './client';
 import {
   clearRefreshToken,
   getRefreshToken,
@@ -17,6 +15,7 @@ import {
   saveRefreshToken,
   saveToken,
 } from '@/src/lib/secureStore';
+import { ApiError, apiFetch } from './client';
 import type { ApiTokenResponse, ApiUser, AuthSession, User } from './types';
 
 export interface RegisterInput {
@@ -32,7 +31,7 @@ export interface LoginInput {
 }
 
 /** Map a backend UserRead into the frontend User contract. */
-function mapUser(u: ApiUser): User {
+export function mapUser(u: ApiUser): User {
   return {
     id: String(u.id),
     fullName: u.full_name?.trim() || 'Người dùng',
