@@ -5,7 +5,8 @@
     "cancel": "Cancel",
     "loading": "Loading…",
     "save": "Save changes",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "retry": "Try again"
   },
   "presence": {
     "online": "Online",
@@ -30,6 +31,27 @@
   "notify": {
     "sosTitle": "🆘 SOS alert",
     "sosBody": "{{name}} sent an SOS. {{count}} people were notified. Open the app to see their location."
+  },
+  "location": {
+    "bgServiceTitle": "FinderFriend is sharing your location",
+    "bgServiceBody": "Friends you've allowed can see where you are.",
+    "deniedTitle": "Location is off",
+    "deniedBody": "Turn on location access in Settings so your friends can find you and you can see them on the map."
+  },
+  "onboarding": {
+    "stepOf": "{{current}} of {{total}}",
+    "skip": "Skip for now",
+    "continue": "Continue",
+    "enableLaterHint": "You can enable this later in Settings.",
+    "welcomeTitle": "Welcome to FinderFriend",
+    "welcomeBody": "See where your people are, and reach them when it matters — all with their consent.",
+    "getStarted": "Get started",
+    "locationTitle": "Share your location",
+    "locationBody": "FinderFriend uses your location to put you on the map and share it with friends you've allowed.",
+    "allowLocation": "Allow location",
+    "backgroundTitle": "Stay visible in the background",
+    "backgroundBody": "Choose \"Allow all the time\" so friends still see you when your phone is locked. You'll see one more system prompt.",
+    "allowBackground": "Keep sharing in background"
   },
   "auth": {
     "login": {
@@ -68,7 +90,9 @@
     "empty": "No friends yet.",
     "emptyHint": "Tap ＋ to create a QR code and invite a friend.",
     "me": "Me",
-    "mapTokenHint": "Map preview. Set EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN to show the real map."
+    "mapTokenHint": "Map preview. Set EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN to show the real map.",
+    "errorTitle": "Couldn't load friends",
+    "errorHint": "Check your connection and try again."
   },
   "personCard": {
     "paused": "Sharing paused",
@@ -133,7 +157,7 @@
     "title": "Detail",
     "notFound": "Person not found or access has been revoked.",
     "noLocation": "No location yet.",
-    "location": "📍 {{lat}}, {{lng}}",
+    "location": "Location",
     "info": "Info",
     "updatedAt": "Updated",
     "battery": "Battery",

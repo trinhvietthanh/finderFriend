@@ -1,11 +1,14 @@
 // Friends / tracking — backed by the FastAPI `friends` + `location` modules.
-//   GET    /friends                       → mutual friends (UserRead[])
-//   GET    /location/{id}/history?limit=1  → that friend's latest position
-//   DELETE /friends/{id}                   → unfriend (revoke mutual tracking)
+//   GET    /friends            → friends + the permissions I grant each of them
+//   PATCH  /friends/{id}        → update a friend's permissions / pause state
+//   DELETE /friends/{id}        → unfriend (revoke mutual tracking)
+//   GET    /location/{id}/history?limit=1 → that friend's latest position
 //
-// The backend models friendship as a *mutual* edge with no per-relationship
-// permissions or pause state, so "following" and "followers" are the same set,
-// and `updateRelationship` (pause/permissions) is a client-side no-op for now.
+// Friendship is a mutual edge, but the permissions are directional: each entry
+// carries what *I* grant that friend (see the current location, history,
+// receive my alerts) + a pause state. The fields are optional so the client
+// still works against a backend that hasn't shipped them yet — they default to
+// "all granted, active". See docs/backend-contract-m2.0-permissions.md.
 
 import { mapUser } from './auth';
 import { authedFetch } from './client';
@@ -15,8 +18,17 @@ import type {
   Follower,
   LocationPoint,
   PresenceStatus,
+  RelationshipStatus,
   TrackingRelationship,
 } from './types';
+
+/** A /friends entry: the friend's user fields plus the permissions I grant them. */
+type ApiFriend = ApiUser & {
+  status?: RelationshipStatus;
+  can_view_current_location?: boolean;
+  can_view_location_history?: boolean;
+  can_receive_alerts?: boolean;
+};
 
 interface ApiSnapshot {
   user_id: number;
@@ -47,18 +59,19 @@ function presenceFor(point?: LocationPoint): PresenceStatus {
   return ageMs < 2 * 60_000 ? 'online' : 'offline';
 }
 
-/** A synthetic relationship: the backend has no relationship row, so the id is
- *  the friend's user id (which `revokeRelationship` passes to DELETE /friends/{id}). */
-function syntheticRelationship(friendId: string): TrackingRelationship {
+/** Build a relationship from a /friends entry. `id` stays the friend's user id
+ *  so revoke/update can address it via /friends/{id}. Missing permission fields
+ *  default to granted, so an older backend keeps working. */
+function relationshipFor(f: ApiFriend, friendId: string): TrackingRelationship {
   const now = new Date().toISOString();
   return {
     id: friendId,
-    followerUserId: '',
+    followerUserId: friendId,
     targetUserId: friendId,
-    status: 'active',
-    canViewCurrentLocation: true,
-    canViewLocationHistory: true,
-    canReceiveAlerts: true,
+    status: f.status ?? 'active',
+    canViewCurrentLocation: f.can_view_current_location ?? true,
+    canViewLocationHistory: f.can_view_location_history ?? true,
+    canReceiveAlerts: f.can_receive_alerts ?? true,
     locationPrecision: 'exact',
     startsAt: now,
     createdAt: now,
@@ -78,11 +91,11 @@ async function latestLocation(friendId: string): Promise<LocationPoint | undefin
   }
 }
 
-async function toFollowedPerson(apiUser: ApiUser): Promise<FollowedPerson> {
-  const user = mapUser(apiUser);
+async function toFollowedPerson(f: ApiFriend): Promise<FollowedPerson> {
+  const user = mapUser(f);
   const lastLocation = await latestLocation(user.id);
   return {
-    relationship: syntheticRelationship(user.id),
+    relationship: relationshipFor(f, user.id),
     user,
     lastLocation,
     presence: presenceFor(lastLocation),
@@ -91,33 +104,43 @@ async function toFollowedPerson(apiUser: ApiUser): Promise<FollowedPerson> {
 
 // GET /friends
 export async function getFollowing(): Promise<FollowedPerson[]> {
-  const friends = await authedFetch<ApiUser[]>('/friends');
+  const friends = await authedFetch<ApiFriend[]>('/friends');
   return Promise.all(friends.map(toFollowedPerson));
 }
 
-// Friendship is mutual → followers == following.
+// Friendship is mutual → followers == following (with the permissions I grant).
 export async function getFollowers(): Promise<Follower[]> {
-  const friends = await authedFetch<ApiUser[]>('/friends');
-  return friends.map((apiUser) => {
-    const user = mapUser(apiUser);
-    return { relationship: syntheticRelationship(user.id), user };
+  const friends = await authedFetch<ApiFriend[]>('/friends');
+  return friends.map((f) => {
+    const user = mapUser(f);
+    return { relationship: relationshipFor(f, user.id), user };
   });
 }
 
 export type UpdateRelationshipInput = Partial<{
-  status: 'active' | 'paused' | 'revoked' | 'expired';
+  status: RelationshipStatus;
   canViewCurrentLocation: boolean;
   canViewLocationHistory: boolean;
   canReceiveAlerts: boolean;
 }>;
 
-/** Pause / per-permission edits are not supported by the backend (mutual-only
- *  model). Returns an updated client-side relationship without persisting. */
+// PATCH /friends/{id} — update what this friend may see / whether they're paused.
 export async function updateRelationship(
   id: string,
   input: UpdateRelationshipInput,
 ): Promise<TrackingRelationship> {
-  return { ...syntheticRelationship(id), ...input };
+  const body: Record<string, unknown> = {};
+  if (input.status !== undefined) body.status = input.status;
+  if (input.canViewCurrentLocation !== undefined)
+    body.can_view_current_location = input.canViewCurrentLocation;
+  if (input.canViewLocationHistory !== undefined)
+    body.can_view_location_history = input.canViewLocationHistory;
+  if (input.canReceiveAlerts !== undefined) body.can_receive_alerts = input.canReceiveAlerts;
+
+  await authedFetch<void>(`/friends/${id}`, { method: 'PATCH', body, allowEmpty: true });
+
+  // Optimistic shape; the caller refetches /friends for the source of truth.
+  return { ...relationshipFor({} as ApiFriend, id), ...input };
 }
 
 // DELETE /friends/{id} — unfriend (revokes mutual tracking both directions).

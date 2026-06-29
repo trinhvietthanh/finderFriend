@@ -5,8 +5,11 @@
 //   POST   /friends/invite-links/{token}/accept → accept (mutual friendship)
 //   DELETE /friends/invite-links/{id}         → revoke
 //
-// The backend invite is permission-less (accepting = mutual friendship), so the
-// per-permission fields the consent UI shows are defaulted on the client.
+// The invite carries the permissions the creator grants (current location,
+// history, alerts); accepting establishes the friendship with those permissions,
+// optionally narrowed by the accepter's overrides. Extra body fields are ignored
+// by a backend that hasn't shipped permissions yet (forward-compatible).
+// See docs/backend-contract-m2.0-permissions.md.
 
 import { mapUser } from './auth';
 import { authedFetch } from './client';
@@ -64,7 +67,16 @@ function minutesUntil(iso: string): number {
 export async function createInvite(input: CreateInviteInput): Promise<CreatedInvite> {
   const res = await authedFetch<ApiInviteLinkRead>('/friends/invite-links', {
     method: 'POST',
-    body: { expires_in_minutes: input.inviteValidMinutes, max_uses: input.maxUses },
+    body: {
+      expires_in_minutes: input.inviteValidMinutes,
+      max_uses: input.maxUses,
+      // Permissions the creator grants whoever accepts this link.
+      permission_current_location: input.permissionCurrentLocation,
+      permission_location_history: input.permissionLocationHistory,
+      permission_alerts: input.permissionAlerts,
+      location_precision: input.locationPrecision,
+      share_duration_minutes: input.shareDurationMinutes,
+    },
   });
   const invite: TrackingInvite = {
     id: String(res.id),
@@ -119,11 +131,19 @@ export interface AcceptInviteOverrides {
 // POST /friends/invite-links/{token}/accept
 export async function acceptInvite(
   token: string,
-  _overrides: AcceptInviteOverrides = {},
+  overrides: AcceptInviteOverrides = {},
 ): Promise<TrackingRelationship> {
   const res = await authedFetch<ApiAcceptResult>(
     `/friends/invite-links/${encodeURIComponent(token)}/accept`,
-    { method: 'POST' },
+    {
+      method: 'POST',
+      // Accepter can narrow the invite's permissions before confirming.
+      body: {
+        can_view_current_location: overrides.canViewCurrentLocation,
+        can_view_location_history: overrides.canViewLocationHistory,
+        can_receive_alerts: overrides.canReceiveAlerts,
+      },
+    },
   );
   const friendId = String(res.friend.id);
   const now = new Date().toISOString();
@@ -133,9 +153,9 @@ export async function acceptInvite(
     targetUserId: '',
     inviteId: undefined,
     status: 'active',
-    canViewCurrentLocation: true,
-    canViewLocationHistory: true,
-    canReceiveAlerts: true,
+    canViewCurrentLocation: overrides.canViewCurrentLocation ?? true,
+    canViewLocationHistory: overrides.canViewLocationHistory ?? true,
+    canReceiveAlerts: overrides.canReceiveAlerts ?? true,
     locationPrecision: 'exact',
     startsAt: now,
     createdAt: now,

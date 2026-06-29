@@ -46,3 +46,22 @@ Kiểm tra type: `npx tsc --noEmit`
 ## Reset dữ liệu mock
 
 Gọi `resetDb()` từ `src/api/mockDb.ts` (xoá AsyncStorage và seed lại).
+
+## Phase 0 — kiểm thử 2 thiết bị (real build)
+
+SOS fan-out, push nhận, và vị trí nền **chỉ chạy trên dev/standalone build thật**
+(không phải Expo Go) và cần backend bật endpoint `POST /sos`, `GET /sos`,
+`POST /sos/{id}/resolve`, `POST /location`. Cần 2 thiết bị đã kết bạn (A, B).
+
+- [ ] **SOS đến đúng người:** A bấm SOS → B nhận **push** (kênh SOS, có âm
+      thanh) trong vài giây, kể cả khi app của B chạy nền.
+- [ ] **Tap push SOS:** B chạm vào thông báo → mở thẳng tab Cảnh báo (hoặc
+      trang người gửi nếu backend kèm `userId`).
+- [ ] **Vị trí nền:** khoá máy A, di chuyển ~100m → pin của A trên bản đồ B cập
+      nhật trong khoảng `updateIntervalSeconds`. Android hiện thông báo
+      foreground-service "đang chia sẻ vị trí".
+- [ ] **Từ chối quyền không im lặng:** từ chối quyền vị trí → bấm nút định tâm
+      hiện cảnh báo hướng dẫn vào Cài đặt; từ chối quyền nền → app vẫn chạy
+      foreground bình thường.
+- [ ] **Đăng xuất dọn dẹp:** A đăng xuất → dừng cập nhật vị trí nền và xoá FCM
+      token (A không còn nhận push / báo vị trí).

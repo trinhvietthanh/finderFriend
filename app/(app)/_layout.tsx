@@ -2,18 +2,24 @@ import { Stack } from 'expo-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { usePushNotifications } from '@/src/hooks/usePushNotifications';
 import { useLocationStore } from '@/src/store/locationStore';
 import { colors } from '@/src/theme';
 
 export default function AppLayout() {
   const { t } = useTranslation();
-  const requestAndStart = useLocationStore((s) => s.requestAndStart);
+  const startIfPermitted = useLocationStore((s) => s.startIfPermitted);
   const stop = useLocationStore((s) => s.stop);
 
+  // Register FCM token + wire push handlers for the signed-in user.
+  usePushNotifications();
+
   useEffect(() => {
-    void requestAndStart();
+    // Permissions are primed in onboarding; here we only resume tracking if
+    // already granted, so already-onboarded users are never re-prompted.
+    void startIfPermitted();
     return () => stop();
-  }, [requestAndStart, stop]);
+  }, [startIfPermitted, stop]);
 
   return (
     <Stack

@@ -1,7 +1,10 @@
 import { create } from 'zustand';
 
 import * as authApi from '@/src/api/auth';
+import { clearDevicePushToken } from '@/src/api/devices';
 import type { User } from '@/src/api/types';
+import { stopBackgroundLocation } from '@/src/lib/locationTask';
+import { getDeviceIdentifier } from '@/src/lib/push';
 import { clearToken, getToken, saveToken } from '@/src/lib/secureStore';
 
 type AuthStatus = 'loading' | 'authenticated' | 'guest';
@@ -54,6 +57,15 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: async () => {
+    // Stop background location uplink so a logged-out device stops reporting.
+    await stopBackgroundLocation();
+    // Stop pushes to this device first (needs the still-valid access token).
+    try {
+      const identifier = await getDeviceIdentifier();
+      await clearDevicePushToken(identifier);
+    } catch {
+      // best-effort
+    }
     await authApi.logout();
     await clearToken();
     set({ status: 'guest', user: null, token: null });

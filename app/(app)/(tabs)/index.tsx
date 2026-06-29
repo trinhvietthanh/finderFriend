@@ -1,8 +1,8 @@
 import type { FollowedPerson } from '@/src/api/types';
 import Mapbox from '@rnmapbox/maps';
 import { MapAvatarPin } from '@/src/components/MapAvatarPin';
-import { AppText, Muted } from '@/src/components/ui';
-import { useFollowing } from '@/src/hooks';
+import { AppText, Muted, Skeleton } from '@/src/components/ui';
+import { useFollowing, usePlaceName } from '@/src/hooks';
 import { DEFAULT_CENTER, HAS_MAPBOX_TOKEN, MAP_STYLE } from '@/src/lib/mapbox';
 import { timeAgo } from '@/src/lib/geo';
 import { useLocationStore } from '@/src/store/locationStore';
@@ -10,8 +10,8 @@ import { Brand, colorForId, colors, presenceColor, shadows, spacing } from '@/sr
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { Dimensions, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Alert, Dimensions, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from 'tamagui';
 
@@ -41,13 +41,24 @@ function RoundAvatar({ name, id, size = 44 }: { name: string; id?: string; size?
   );
 }
 
-function FriendRow({ person, onPress }: { person: FollowedPerson; onPress: () => void }) {
+function FriendRow({
+  person,
+  onPress,
+  selected,
+}: {
+  person: FollowedPerson;
+  onPress: () => void;
+  selected?: boolean;
+}) {
   const { t } = useTranslation();
   const { user, lastLocation, presence } = person;
   const battery = lastLocation?.batteryLevel;
   const batteryColor = battery == null ? colors.offline : battery <= 20 ? '#FF5E3A' : battery <= 50 ? Brand.warnDot : Brand.onlineDot;
+  const { data: place } = usePlaceName(lastLocation?.latitude, lastLocation?.longitude);
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.row, pressed && { opacity: 0.9 }]}>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, selected && styles.rowSelected, pressed && { opacity: 0.9 }]}>
       <View>
         <RoundAvatar name={user.fullName} id={user.id} size={46} />
         {battery != null ? (
@@ -60,8 +71,8 @@ function FriendRow({ person, onPress }: { person: FollowedPerson; onPress: () =>
       </View>
       <View style={{ flex: 1 }}>
         <AppText style={styles.rowName}>{user.fullName}</AppText>
-        <Muted style={styles.rowSub}>
-          {t('home.nearbyNow')} · {presence === 'online' ? t('presence.online') : timeAgo(lastLocation?.recordedAt)}
+        <Muted style={styles.rowSub} numberOfLines={1}>
+          {place ?? t('home.nearbyNow')} · {presence === 'online' ? t('presence.online') : timeAgo(lastLocation?.recordedAt)}
         </Muted>
       </View>
       <AppText style={styles.chevron}>›</AppText>
@@ -69,15 +80,47 @@ function FriendRow({ person, onPress }: { person: FollowedPerson; onPress: () =>
   );
 }
 
+function FriendListSkeleton() {
+  return (
+    <View>
+      {[0, 1, 2, 3].map((i) => (
+        <View key={i} style={[styles.row, { borderBottomColor: 'transparent' }]}>
+          <Skeleton width={46} height={46} radius={23} />
+          <View style={{ flex: 1, gap: 8 }}>
+            <Skeleton width="55%" height={14} />
+            <Skeleton width="75%" height={11} />
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export default function HomeMapScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
-  const { data: following } = useFollowing();
+  const { data: following, isLoading, isError, refetch, isRefetching } = useFollowing();
   const { requestAndStart: requestLocation, current } = useLocationStore();
   const cameraRef = useRef<Mapbox.Camera>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const list = following ?? [];
+
+  // Tapping a friend (row or pin label) focuses them on the map. When there's no
+  // map (no token) or the friend has no fix to fly to, fall back to their detail.
+  const handleSelectFriend = useCallback(
+    (person: FollowedPerson) => {
+      const loc = person.lastLocation;
+      if (HAS_MAPBOX_TOKEN && loc) {
+        setSelectedId(person.user.id);
+        cameraRef.current?.flyTo([loc.longitude, loc.latitude], 800);
+      } else {
+        router.push(`/(app)/person/${person.user.id}`);
+      }
+    },
+    [router],
+  );
 
   // Only friends with a usable location get a pin on the map.
   const markers = useMemo(
@@ -101,9 +144,15 @@ export default function HomeMapScreen() {
   const handleRecenter = useCallback(async () => {
     // Make sure we have permission + a live position, then fly the camera to it.
     await requestLocation();
-    const pos = useLocationStore.getState().current;
-    if (pos) cameraRef.current?.flyTo([pos.longitude, pos.latitude], 800);
-  }, [requestLocation]);
+    const { current: pos, permission } = useLocationStore.getState();
+    if (pos) {
+      setSelectedId(null); // recentering on self clears any friend focus
+      cameraRef.current?.flyTo([pos.longitude, pos.latitude], 800);
+    } else if (permission === 'denied') {
+      // Don't fail silently — tell the user why nothing happened.
+      Alert.alert(t('location.deniedTitle'), t('location.deniedBody'));
+    }
+  }, [requestLocation, t]);
 
   // Auto-centre on the device's location the first time we get a fix, so the
   // user appears on the map without having to tap the recenter button.
@@ -149,16 +198,22 @@ export default function HomeMapScreen() {
           ) : null}
 
           {/* Followed friends */}
-          {markers.map((m) => (
-            <Mapbox.MarkerView key={m.id} coordinate={m.coordinate} anchor={{ x: 0.5, y: 1 }}>
-              <MapAvatarPin
-                name={m.name}
-                id={m.id}
-                size={46}
-                statusColor={presenceColor(m.presence)}
-              />
-            </Mapbox.MarkerView>
-          ))}
+          {markers.map((m) => {
+            const isSelected = m.id === selectedId;
+            return (
+              <Mapbox.MarkerView key={m.id} coordinate={m.coordinate} anchor={{ x: 0.5, y: 1 }}>
+                <Pressable onPress={() => router.push(`/(app)/person/${m.id}`)} hitSlop={6}>
+                  <MapAvatarPin
+                    name={m.name}
+                    id={m.id}
+                    size={isSelected ? 56 : 46}
+                    statusColor={presenceColor(m.presence)}
+                    highlight={isSelected}
+                  />
+                </Pressable>
+              </Mapbox.MarkerView>
+            );
+          })}
         </Mapbox.MapView>
       ) : (
         // No Mapbox token yet → stylized faux map so the screen isn't blank.
@@ -224,10 +279,31 @@ export default function HomeMapScreen() {
             <AppText style={styles.plus}>＋</AppText>
           </Pressable>
         </View>
-        <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + spacing.lg }}>
-          {list.length > 0 ? (
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: insets.bottom + spacing.lg }}
+          refreshControl={
+            <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.primary} />
+          }>
+          {isLoading ? (
+            <FriendListSkeleton />
+          ) : isError ? (
+            <View style={styles.empty}>
+              <AppText style={{ fontWeight: '800' }}>{t('home.errorTitle')}</AppText>
+              <Muted style={{ marginTop: 4, marginBottom: spacing.md, textAlign: 'center' }}>
+                {t('home.errorHint')}
+              </Muted>
+              <Pressable onPress={() => void refetch()} style={styles.retryBtn}>
+                <AppText style={styles.retryText}>{t('common.retry')}</AppText>
+              </Pressable>
+            </View>
+          ) : list.length > 0 ? (
             list.map((p) => (
-              <FriendRow key={p.relationship.id} person={p} onPress={() => router.push(`/(app)/person/${p.user.id}`)} />
+              <FriendRow
+                key={p.relationship.id}
+                person={p}
+                selected={p.user.id === selectedId}
+                onPress={() => handleSelectFriend(p)}
+              />
             ))
           ) : (
             <View style={styles.empty}>
@@ -289,9 +365,11 @@ const styles = StyleSheet.create({
 
   row: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.md,
-    paddingVertical: spacing.md,
+    paddingVertical: spacing.md, paddingHorizontal: spacing.sm,
+    marginHorizontal: -spacing.sm, borderRadius: 14,
     borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border,
   },
+  rowSelected: { backgroundColor: colors.infoTint, borderBottomColor: 'transparent' },
   rowName: { fontSize: 16, fontWeight: '800', color: colors.text },
   rowSub: { color: colors.textMuted, fontWeight: '700', marginTop: 1 },
   chevron: { fontSize: 24, color: colors.textMuted, fontWeight: '700' },
@@ -307,4 +385,9 @@ const styles = StyleSheet.create({
   },
   batteryText: { color: '#fff', fontSize: 9, fontWeight: '900' },
   empty: { paddingVertical: spacing.xl, alignItems: 'center' },
+  retryBtn: {
+    paddingHorizontal: spacing.lg, paddingVertical: spacing.sm,
+    borderRadius: 12, backgroundColor: colors.infoTint,
+  },
+  retryText: { color: colors.primary, fontWeight: '800' },
 });

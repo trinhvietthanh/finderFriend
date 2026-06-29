@@ -9,6 +9,7 @@ import * as locationsApi from '@/src/api/locations';
 import * as sosApi from '@/src/api/sos';
 import * as trackingApi from '@/src/api/tracking';
 import * as userApi from '@/src/api/user';
+import { reverseGeocode } from '@/src/lib/geocode';
 
 export const qk = {
   me: ['me'] as const,
@@ -19,6 +20,7 @@ export const qk = {
   invitePreview: (token: string) => ['invitePreview', token] as const,
   myInvites: ['myInvites'] as const,
   sosEvents: ['sosEvents'] as const,
+  placeName: (lat: string, lng: string) => ['placeName', lat, lng] as const,
 };
 
 // ---- User / profile ----
@@ -81,6 +83,20 @@ export function useRevokeRelationship() {
 }
 
 // ---- Locations ----
+
+/** Resolve a coordinate to a short place label. Cached aggressively (places
+ *  don't move), with the heavy lifting + cross-session cache in src/lib/geocode. */
+export function usePlaceName(lat?: number, lng?: number) {
+  const has = lat != null && lng != null;
+  return useQuery({
+    queryKey: qk.placeName(has ? lat!.toFixed(3) : '', has ? lng!.toFixed(3) : ''),
+    queryFn: () => reverseGeocode(lat!, lng!),
+    enabled: has,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  });
+}
 
 export function useUserCurrentLocation(userId: string, enabled = true) {
   return useQuery({

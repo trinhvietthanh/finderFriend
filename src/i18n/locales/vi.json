@@ -5,7 +5,8 @@
     "cancel": "Huỷ",
     "loading": "Đang tải…",
     "save": "Lưu thay đổi",
-    "confirm": "Xác nhận"
+    "confirm": "Xác nhận",
+    "retry": "Thử lại"
   },
   "presence": {
     "online": "Online",
@@ -30,6 +31,27 @@
   "notify": {
     "sosTitle": "🆘 Cảnh báo SOS",
     "sosBody": "{{name}} đã gửi SOS. {{count}} người được thông báo. Mở app để xem vị trí."
+  },
+  "location": {
+    "bgServiceTitle": "FinderFriend đang chia sẻ vị trí",
+    "bgServiceBody": "Người bạn đã cấp quyền có thể thấy vị trí của bạn.",
+    "deniedTitle": "Vị trí đang tắt",
+    "deniedBody": "Bật quyền vị trí trong Cài đặt để bạn bè tìm thấy bạn và bạn thấy họ trên bản đồ."
+  },
+  "onboarding": {
+    "stepOf": "{{current}}/{{total}}",
+    "skip": "Để sau",
+    "continue": "Tiếp tục",
+    "enableLaterHint": "Bạn có thể bật lại trong Cài đặt sau.",
+    "welcomeTitle": "Chào mừng đến FinderFriend",
+    "welcomeBody": "Xem người thân ở đâu và liên hệ khi cần — tất cả đều có sự đồng ý của họ.",
+    "getStarted": "Bắt đầu",
+    "locationTitle": "Chia sẻ vị trí của bạn",
+    "locationBody": "FinderFriend dùng vị trí để hiển thị bạn trên bản đồ và chia sẻ với người bạn đã cấp quyền.",
+    "allowLocation": "Cho phép vị trí",
+    "backgroundTitle": "Hiển thị cả khi chạy nền",
+    "backgroundBody": "Chọn \"Luôn cho phép\" để bạn bè vẫn thấy bạn khi điện thoại bị khoá. Sẽ có thêm một hộp thoại hệ thống.",
+    "allowBackground": "Chia sẻ khi chạy nền"
   },
   "auth": {
     "login": {
@@ -68,7 +90,9 @@
     "empty": "Chưa có bạn nào.",
     "emptyHint": "Bấm ＋ để tạo mã QR mời bạn bè kết nối nha.",
     "me": "Tôi",
-    "mapTokenHint": "Bản đồ xem trước. Đặt EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN để hiện bản đồ thật."
+    "mapTokenHint": "Bản đồ xem trước. Đặt EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN để hiện bản đồ thật.",
+    "errorTitle": "Không tải được bạn bè",
+    "errorHint": "Kiểm tra kết nối rồi thử lại."
   },
   "personCard": {
     "paused": "Đang tạm dừng chia sẻ",
@@ -133,7 +157,7 @@
     "title": "Chi tiết",
     "notFound": "Không tìm thấy người này hoặc quyền đã bị thu hồi.",
     "noLocation": "Chưa có vị trí.",
-    "location": "📍 {{lat}}, {{lng}}",
+    "location": "Vị trí",
     "info": "Thông tin",
     "updatedAt": "Cập nhật",
     "battery": "Pin",

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "911759597679",
+    "project_id": "finderfriend",
+    "storage_bucket": "finderfriend.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:911759597679:android:7c81c72913e25f1452ed9a",
+        "android_client_info": {
+          "package_name": "finderfriend.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFKQ6bVoWu6DSP7oBMXcahPR6czidV-Qg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

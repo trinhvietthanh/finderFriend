@@ -2,8 +2,8 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppText, Avatar, Badge, Button, Card, Heavy, Muted, Title } from '@/src/components/ui';
-import { useFollowing, useRevokeRelationship, useUserCurrentLocation } from '@/src/hooks';
+import { AppText, Avatar, Badge, Button, Card, Heavy, Muted, Skeleton, Title } from '@/src/components/ui';
+import { useFollowing, usePlaceName, useRevokeRelationship, useUserCurrentLocation } from '@/src/hooks';
 import { timeAgo } from '@/src/lib/geo';
 import { colors, presenceColor, presenceEmoji, presenceLabel, spacing } from '@/src/theme';
 
@@ -12,10 +12,31 @@ export default function PersonDetailScreen() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const userId = typeof id === 'string' ? id : '';
-  const { data: following } = useFollowing();
+  const { data: following, isLoading } = useFollowing();
   const person = following?.find((p) => p.user.id === userId);
   const { data: location } = useUserCurrentLocation(userId, !!person);
   const revoke = useRevokeRelationship();
+
+  // Computed before the early return so the hook below runs unconditionally.
+  const coord = location ?? person?.lastLocation;
+  const { data: place } = usePlaceName(coord?.latitude, coord?.longitude);
+
+  // Don't flash "not found" while the friends list is still loading.
+  if (!person && isLoading) {
+    return (
+      <View style={styles.container}>
+        <View style={styles.hero}>
+          <Skeleton width={84} height={84} radius={42} />
+          <Skeleton width={160} height={20} style={{ marginTop: spacing.md }} />
+        </View>
+        <Card style={{ gap: spacing.md }}>
+          <Skeleton width="40%" height={14} />
+          <Skeleton width="80%" height={14} />
+          <Skeleton width="60%" height={14} />
+        </Card>
+      </View>
+    );
+  }
 
   if (!person) {
     return (
@@ -26,7 +47,6 @@ export default function PersonDetailScreen() {
     );
   }
 
-  const coord = location ?? person.lastLocation;
   const battery = coord?.batteryLevel;
 
   const onStop = () => {
@@ -52,7 +72,8 @@ export default function PersonDetailScreen() {
 
       <Card style={{ gap: spacing.md }}>
         <Heavy>{t('person.info')}</Heavy>
-        <Row label={t('person.updatedAt')} value={`📍 ${timeAgo(coord?.recordedAt)}`} />
+        {place ? <Row label={t('person.location')} value={`📍 ${place}`} /> : null}
+        <Row label={t('person.updatedAt')} value={`🕘 ${timeAgo(coord?.recordedAt)}`} />
         {typeof battery === 'number' ? (
           <Row
             label={t('person.battery')}

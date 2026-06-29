@@ -28,6 +28,11 @@ if (supportsNotifications) {
   }
 }
 
+/** The lazily-loaded expo-notifications module, or null when unsupported. */
+export function getNotifications(): NotificationsModule | null {
+  return N;
+}
+
 export async function ensureNotificationPermission(): Promise<boolean> {
   if (!N) return false;
   const settings = await N.getPermissionsAsync();

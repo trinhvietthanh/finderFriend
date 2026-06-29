@@ -1,10 +1,11 @@
 // Location — backed by the FastAPI `location` module.
-//   GET /location/{id}/history?limit=1 → latest known position (REST)
+//   POST /location                     → ingest one fix (used by foreground watch
+//                                         and the background task)
+//   GET  /location/{id}/history?limit=1 → latest known position
 //
-// NOTE: the backend ingests live fixes over a WebSocket (`/location/ws`), not
-// REST. `postCurrentLocation` is therefore a best-effort no-op here; this
-// device's own position is still shown locally from the GPS watch in
-// locationStore. Wiring the uplink WebSocket is a follow-up.
+// The backend also accepts live fixes over a WebSocket (`/location/ws`) for the
+// foreground, but background tasks can't reliably hold a socket, so we POST over
+// REST from both paths for consistency.
 
 import { authedFetch } from './client';
 import type { LocationPoint } from './types';
@@ -30,21 +31,22 @@ interface ApiSnapshot {
   recorded_at: string;
 }
 
-export async function postCurrentLocation(input: PostLocationInput): Promise<LocationPoint> {
-  // No REST ingest endpoint yet — echo back a client-side point.
-  return {
-    id: `local_${Date.now()}`,
-    userId: 'me',
-    latitude: input.latitude,
-    longitude: input.longitude,
-    accuracyMeters: input.accuracyMeters,
-    speedMps: input.speedMps,
-    headingDegrees: input.headingDegrees,
-    altitudeMeters: input.altitudeMeters,
-    batteryLevel: input.batteryLevel,
-    source: input.source ?? 'gps',
-    recordedAt: new Date().toISOString(),
-  };
+// POST /location — ingest a single fix for the current user.
+export async function postCurrentLocation(input: PostLocationInput): Promise<void> {
+  await authedFetch<void>('/location', {
+    method: 'POST',
+    allowEmpty: true,
+    body: {
+      lat: input.latitude,
+      lng: input.longitude,
+      accuracy: input.accuracyMeters,
+      speed: input.speedMps,
+      heading: input.headingDegrees,
+      altitude: input.altitudeMeters,
+      battery_level: input.batteryLevel,
+      source: input.source ?? 'gps',
+    },
+  });
 }
 
 // GET /location/{userId}/history?limit=1

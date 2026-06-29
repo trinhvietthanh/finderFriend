@@ -6,7 +6,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText, Button, Card, Field, Muted, Subtitle, Title } from '@/src/components/ui';
-import { useTriggerSos } from '@/src/hooks';
+import { usePlaceName, useTriggerSos } from '@/src/hooks';
 import { notifySos } from '@/src/lib/notifications';
 import { useAuthStore } from '@/src/store/authStore';
 import { useLocationStore } from '@/src/store/locationStore';
@@ -17,6 +17,7 @@ export default function SosScreen() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const current = useLocationStore((s) => s.current);
+  const { data: place } = usePlaceName(current?.latitude, current?.longitude);
   const triggerSos = useTriggerSos();
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState<{ recipients: number } | null>(null);
@@ -36,8 +37,10 @@ export default function SosScreen() {
       batteryLevel,
       message: message.trim() || undefined,
     });
-    await notifySos(user?.fullName ?? t('sos.userFallback'), result.recipients.length);
-    setSent({ recipients: result.recipients.length });
+    // The backend pushes the alert to recipients (server-side fan-out). This
+    // local notification is only a confirmation for the sender.
+    await notifySos(user?.fullName ?? t('sos.userFallback'), result.notifiedCount);
+    setSent({ recipients: result.notifiedCount });
   };
 
   if (sent) {
@@ -81,10 +84,12 @@ export default function SosScreen() {
 
       <Muted style={{ textAlign: 'center' }}>
         {current
-          ? t('sos.locationCurrent', {
-              lat: current.latitude.toFixed(4),
-              lng: current.longitude.toFixed(4),
-            })
+          ? place
+            ? `📍 ${place}`
+            : t('sos.locationCurrent', {
+                lat: current.latitude.toFixed(4),
+                lng: current.longitude.toFixed(4),
+              })
           : t('sos.locating')}
       </Muted>
 

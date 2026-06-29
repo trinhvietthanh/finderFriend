@@ -11,7 +11,9 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSCameraUsageDescription": "FinderFriend dùng camera để quét mã QR mời theo dõi.",
-        "NSLocationWhenInUseUsageDescription": "FinderFriend dùng vị trí của bạn để chia sẻ với người bạn đã cấp quyền theo dõi."
+        "NSLocationWhenInUseUsageDescription": "FinderFriend dùng vị trí của bạn để chia sẻ với người bạn đã cấp quyền theo dõi.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "FinderFriend chia sẻ vị trí của bạn với người bạn đã cấp quyền theo dõi, kể cả khi ứng dụng chạy nền.",
+        "UIBackgroundModes": ["location"]
       },
       "bundleIdentifier": "com.anonymous.finderFriend"
     },
@@ -23,12 +25,17 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.finderFriend",
+      "package": "finderfriend.app",
+      "googleServicesFile": "./google-services.json",
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.POST_NOTIFICATIONS"
       ]
     },
     "plugins": [
@@ -51,7 +58,10 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "FinderFriend dùng vị trí của bạn để chia sẻ với người bạn đã cấp quyền theo dõi."
+          "locationWhenInUsePermission": "FinderFriend dùng vị trí của bạn để chia sẻ với người bạn đã cấp quyền theo dõi.",
+          "locationAlwaysAndWhenInUsePermission": "FinderFriend chia sẻ vị trí của bạn với người bạn đã cấp quyền theo dõi, kể cả khi ứng dụng chạy nền.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
       ],
       "expo-notifications",
@@ -65,6 +75,11 @@
       ],
     "experiments": {
       "typedRoutes": true
+    }, 
+    "extra": {
+      "eas": {
+        "projectId": "9dc83a3f-34b0-415d-a9f1-93ce04fcf0e6"
+      }
     }
   }
 }

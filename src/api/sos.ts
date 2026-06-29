@@ -1,10 +1,48 @@
-import { ApiError, delay, nowIso, uid } from './client';
-import { addAudit, getDb, persist } from './mockDb';
-import type { SosEvent, User } from './types';
+// SOS — backed by the FastAPI `sos` module.
+//   POST /sos                → raise an alert; the backend fans out an FCM push
+//                              to followers with alert permission + emergency
+//                              contacts, and returns how many were notified.
+//   GET  /sos                → SOS events relevant to me (my own + people I follow)
+//   POST /sos/{id}/resolve   → mark an active alert resolved
+//
+// IMPORTANT: delivery to recipients is the backend's job (server push). The
+// sender only gets a local confirmation; see app/(app)/sos.tsx.
 
-function requireCurrentUserId(db: Awaited<ReturnType<typeof getDb>>): string {
-  if (!db.currentUserId) throw new ApiError('Chưa đăng nhập', 401);
-  return db.currentUserId;
+import { mapUser } from './auth';
+import { authedFetch } from './client';
+import type { ApiUser, SosEvent, User } from './types';
+
+interface ApiSosEvent {
+  id: number;
+  user_id: number;
+  /** Sender, joined by the backend so the alerts list can show a name. */
+  user?: ApiUser | null;
+  lat: number | null;
+  lng: number | null;
+  battery_level: number | null;
+  message: string | null;
+  status: 'active' | 'resolved';
+  triggered_at: string;
+  resolved_at: string | null;
+}
+
+/** POST /sos response: the created event plus the number of people pushed to. */
+interface ApiSosTriggerResponse extends ApiSosEvent {
+  notified_count?: number;
+}
+
+function mapSosEvent(e: ApiSosEvent): SosEvent {
+  return {
+    id: String(e.id),
+    userId: String(e.user_id),
+    latitude: e.lat ?? undefined,
+    longitude: e.lng ?? undefined,
+    batteryLevel: e.battery_level ?? undefined,
+    message: e.message ?? undefined,
+    status: e.status,
+    triggeredAt: e.triggered_at,
+    resolvedAt: e.resolved_at ?? undefined,
+  };
 }
 
 export interface TriggerSosInput {
@@ -16,63 +54,33 @@ export interface TriggerSosInput {
 
 export interface SosResult {
   event: SosEvent;
-  /** Users who will be notified (followers with alert permission + emergency contacts). */
-  recipients: Pick<User, 'id' | 'fullName'>[];
+  /** How many recipients the backend pushed the alert to. */
+  notifiedCount: number;
 }
 
-// Trigger SOS: store the event and compute who should be notified.
+// POST /sos
 export async function triggerSos(input: TriggerSosInput): Promise<SosResult> {
-  await delay();
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-
-  const event: SosEvent = {
-    id: uid('sos'),
-    userId,
-    latitude: input.latitude,
-    longitude: input.longitude,
-    batteryLevel: input.batteryLevel,
-    message: input.message,
-    status: 'active',
-    triggeredAt: nowIso(),
-  };
-  db.sosEvents.unshift(event);
-
-  // Recipients: anyone following me who can receive alerts.
-  const recipients = db.relationships
-    .filter((r) => r.targetUserId === userId && r.status === 'active' && r.canReceiveAlerts)
-    .map((r) => db.users.find((u) => u.id === r.followerUserId))
-    .filter((u): u is User => Boolean(u))
-    .map((u) => ({ id: u.id, fullName: u.fullName }));
-
-  addAudit(db, 'sos_triggered', { actorUserId: userId, metadata: { sosId: event.id } });
-  await persist();
-  return { event, recipients };
+  const res = await authedFetch<ApiSosTriggerResponse>('/sos', {
+    method: 'POST',
+    body: {
+      lat: input.latitude,
+      lng: input.longitude,
+      battery_level: input.batteryLevel,
+      message: input.message,
+    },
+  });
+  return { event: mapSosEvent(res), notifiedCount: res.notified_count ?? 0 };
 }
 
-/** SOS events relevant to the current user: their own + those raised by people they follow. */
+// GET /sos — my own alerts plus those raised by people I follow.
 export async function listSosEvents(): Promise<(SosEvent & { user: User })[]> {
-  await delay(120);
-  const db = await getDb();
-  const userId = requireCurrentUserId(db);
-  const followedIds = new Set(
-    db.relationships
-      .filter((r) => r.followerUserId === userId && r.status === 'active')
-      .map((r) => r.targetUserId)
-  );
-  return db.sosEvents
-    .filter((e) => e.userId === userId || followedIds.has(e.userId))
-    .map((e) => ({ ...e, user: db.users.find((u) => u.id === e.userId)! }))
-    .filter((e) => e.user);
+  const events = await authedFetch<ApiSosEvent[]>('/sos');
+  return events
+    .filter((e) => e.user) // need the sender to render the row
+    .map((e) => ({ ...mapSosEvent(e), user: mapUser(e.user!) }));
 }
 
+// POST /sos/{id}/resolve
 export async function resolveSos(id: string): Promise<void> {
-  await delay();
-  const db = await getDb();
-  requireCurrentUserId(db);
-  const event = db.sosEvents.find((e) => e.id === id);
-  if (!event) throw new ApiError('Không tìm thấy sự kiện SOS', 404);
-  event.status = 'resolved';
-  event.resolvedAt = nowIso();
-  await persist();
+  await authedFetch<void>(`/sos/${id}/resolve`, { method: 'POST', allowEmpty: true });
 }
