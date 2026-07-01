@@ -1,14 +1,3 @@
-// Push notifications (FCM) helper.
-//
-// The backend (firebase-admin) targets the device's *native FCM registration
-// token*, which expo-notifications exposes via getDevicePushTokenAsync(). We
-// obtain it here, after permission, and register it with the API.
-//
-// Requirements for Android FCM to work:
-//   - a real dev/standalone build (NOT Expo Go)
-//   - google-services.json at the project root + android.googleServicesFile in
-//     app.json (matching the package com.anonymous.finderFriend)
-
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
 import { Platform } from 'react-native';

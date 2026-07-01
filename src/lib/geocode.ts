@@ -1,5 +1,4 @@
 // Reverse geocoding — turn coordinates into a short human place label
-// ("Lê Lợi, Quận 1") instead of raw lat/lng.
 //
 // expo-location's reverseGeocodeAsync is rate-limited and costs a round trip, so
 // every lookup is cached: in-memory for the session, AsyncStorage across
